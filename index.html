@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ thu chi</title>
+<!-- Trang vỏ: chỉ mở app Sổ thu chi bên trong một khung. Không chứa số liệu và không chứa liên kết riêng của ai.
+     Liên kết riêng do người dùng dán vào, chỉ lưu trên điện thoại đó. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d5e4fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a30" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ thu chi">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--nen:#e9eef6;--chu:#10141d;--phu:#4f5a6e;--the:#fff;--xanh:#0f62f0;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--nen:#090c13;--chu:#f2f5fb;--phu:#a4afc3;--the:#1a2130;--xanh:#6ea2ff}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--nen)}
+#cho,#nhap{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:var(--nen);text-align:center}
+#nhap{overflow:auto;justify-content:flex-start;padding-top:12vh}
+[hidden]{display:none!important}
+img{width:76px;height:76px;border-radius:21px}
+h1{font-size:22px;margin:0}p{margin:0;max-width:380px;color:var(--phu)}
+textarea{width:100%;max-width:420px;min-height:104px;padding:13px;border:1.5px solid color-mix(in srgb,var(--phu) 45%,transparent);border-radius:16px;background:var(--the);color:var(--chu);font:15px/1.4 system-ui,sans-serif}
+button{width:100%;max-width:420px;min-height:48px;border:0;border-radius:24px;background:#0f62f0;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+button.nhe{background:var(--the);color:var(--xanh)}
+#loi{color:#d93025}
+.vong{width:26px;height:26px;border-radius:50%;border:3px solid color-mix(in srgb,var(--xanh) 25%,transparent);border-top-color:var(--xanh);animation:q .8s linear infinite}
+@keyframes q{to{rotate:1turn}}
+#lau{display:flex;flex-direction:column;gap:9px;width:100%;align-items:center}
+</style>
+</head>
+<body>
+<div id="cho" hidden>
+  <img src="icon-192.png" alt="">
+  <div class="vong" role="status" aria-label="Đang mở sổ thu chi"></div>
+  <div id="lau" hidden>
+    <p id="vi"></p>
+    <button id="thu" type="button">Thử lại</button>
+    <button id="doi" type="button" class="nhe">Nhập lại liên kết</button>
+  </div>
+</div>
+<form id="nhap" hidden>
+  <img src="icon-192.png" alt="">
+  <h1>Sổ thu chi</h1>
+  <p>Dán liên kết riêng của bạn vào đây. Chỉ cần làm một lần trên điện thoại này.</p>
+  <textarea id="lk" aria-label="Liên kết riêng" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?k=…"></textarea>
+  <p id="loi" role="alert"></p>
+  <button>Lưu và mở app</button>
+  <button id="huy" type="button" class="nhe" hidden>Giữ liên kết cũ</button>
+  <p>Liên kết chỉ lưu trên máy này, không gửi đi đâu ngoài Google.</p>
+</form>
+<script>
+var KHOA = 'soThuChi.lienKet', $ = function (x) { return document.getElementById(x); }, hen = 0, khung = null, xong = false;
+function doc() { try { return localStorage.getItem(KHOA) || ''; } catch (e) { return ''; } }
+// Chỉ nhận đúng địa chỉ app Apps Script có mã riêng, để dán nhầm thì báo ngay.
+function sach(x) { var m = /https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec\?k=[\w-]{40,}/.exec(String(x).replace(/\s+/g, '')); return m ? m[0] : ''; }
+function hienNhap() {
+  clearTimeout(hen); $('cho').hidden = true; $('nhap').hidden = false; $('loi').textContent = ''; $('lk').value = ''; $('huy').hidden = !doc();
+}
+function lau(chu) { if (xong) return; $('vi').textContent = chu; $('lau').hidden = false; }
+function mo() {
+  var x = sach(doc()); if (!x) return hienNhap();
+  xong = false; $('nhap').hidden = true; $('cho').hidden = false; $('lau').hidden = true; clearTimeout(hen);
+  if (khung) khung.remove();
+  if (navigator.onLine === false) return lau('Điện thoại đang không có mạng. Bật mạng rồi bấm Thử lại.');
+  khung = document.createElement('iframe'); khung.title = 'Sổ thu chi'; khung.allow = 'camera; clipboard-read; clipboard-write'; khung.src = x;
+  document.body.prepend(khung);
+  hen = setTimeout(function () { lau('Mở lâu hơn bình thường. Có thể mạng yếu, hoặc liên kết không còn đúng.'); }, 15000);
+}
+// App báo đã chạy thì bỏ màn hình chờ.
+addEventListener('message', function (e) {
+  if (!e.data || e.data.soThuChi !== 'mo' || !/^https:\/\/([\w-]+\.)*(googleusercontent|google)\.com$/.test(e.origin) || !khung) return;
+  xong = true; clearTimeout(hen); $('cho').hidden = true;
+});
+$('nhap').onsubmit = function (e) {
+  e.preventDefault(); var x = sach($('lk').value);
+  if (!x) { $('loi').textContent = 'Liên kết chưa đúng. Hãy sao chép cả dòng, bắt đầu bằng https://script.google.com và có phần ?k= ở cuối.'; return; }
+  try { localStorage.setItem(KHOA, x); } catch (err) { $('loi').textContent = 'Trình duyệt không cho lưu. Hãy tắt chế độ ẩn danh rồi thử lại.'; return; }
+  mo();
+};
+$('huy').onclick = $('thu').onclick = mo; $('doi').onclick = hienNhap;
+mo();
+</script>
+</body>
+</html>
