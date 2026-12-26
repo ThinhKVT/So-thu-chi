@@ -52,6 +52,11 @@ h1{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0
 h2{font-size:16px;font-weight:600;margin:20px 6px 8px}
 .dautrang{display:flex;align-items:center;justify-content:space-between}
 .dautrang h1{min-width:0}
+/* đang lấy số mới: vòng xoay nhỏ cạnh tên kỳ, đặt tuyệt đối nên hiện hay ẩn cũng không xô chữ */
+#chonky{position:relative}.vong.dangmoi{position:absolute;left:calc(100% + 5px);top:calc(50% - 8px);width:16px;height:16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;background:conic-gradient(var(--nhan) 28%,var(--ray) 0);-webkit-mask:radial-gradient(circle,transparent 5.5px,#000 6px);mask:radial-gradient(circle,transparent 5.5px,#000 6px)}.danglay .vong.dangmoi{opacity:1;visibility:visible}
+@media (max-width:359px){.vong.dangmoi{left:calc(100% - 17px)}.danglay #chonky svg{opacity:0}} /* máy hẹp: thế chỗ mũi tên */
+/* Trang con trượt vào từ mép: cắt phần lòi ra, nếu không Chrome trên điện thoại giãn cả màn hình và đẩy thanh dưới xuống. */
+@media (max-width:560px){main{overflow-x:clip}}
 #chonky{display:flex;align-items:center;gap:6px;max-width:100%;font:inherit;letter-spacing:inherit;text-align:left}#chonky span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#chonky .mui{width:17px;height:17px;flex:none;color:var(--chu);opacity:.55;transition:rotate .3s var(--loxo)}#chonky[aria-expanded=true] .mui{rotate:180deg}
 .dautrang{position:relative}#menuky{position:absolute;z-index:4;left:0;top:calc(100% - 4px);width:156px;padding:6px;border-radius:20px;background:var(--dac);box-shadow:0 16px 44px rgba(24,38,72,.3);transform-origin:20px 0}
 #menuky button{display:block;width:100%;min-height:42px;padding:0 13px;border-radius:14px;text-align:left;font-size:15px}#menuky [aria-checked=true]{background:var(--nhat);color:var(--nhan);font-weight:600}
@@ -310,7 +315,7 @@ window.VO = (function () {
       (ten === 'apiTai' ? lay(ds) : mot(ten, ds, ten === 'apiGhi' ? 60 : 180)).then(function (r) {
         if (r && typeof r.ok === 'string') return void setTimeout(function () { xong(r.ok); });
         var loi = r && r.loi || 'Google chưa trả lời đúng.';
-        if (/^Liên kết không còn đúng/.test(loi)) { S = null; dangLay = false; document.body.classList.remove('cott'); clearTimeout(henGiu); ghi(SO, ''); VO.nhap('Liên kết này không còn đúng. Hãy dán liên kết mới của bạn.'); return; }
+        if (/^Liên kết không còn đúng/.test(loi)) { S = null; dangLay = false; document.body.classList.remove('cott', 'danglay'); clearTimeout(henGiu); ghi(SO, ''); VO.nhap('Liên kết này không còn đúng. Hãy dán liên kết mới của bạn.'); return; }
         hong({ message: loi });
       }, function () { hong({ message: navigator.onLine === false ? 'Điện thoại đang không có mạng.' : 'Không kết nối được với Google.' }); });
     },
@@ -579,6 +584,7 @@ function layMoi(lang) {
     setTimeout(function () { if (!document.hidden) layMoi(true); }, 30000);
   });
 }
+function vongMoi() { var v = h('i', { class: 'vong quay dangmoi', role: 'img', 'aria-label': 'Đang cập nhật' }); khopVong(v); return v; }
 function moTuMay() {
   hangCho = VO.docCho();
   var c = VO.docSo(); if (!c) return false;
@@ -626,13 +632,13 @@ function gui() {
 }
 function xongTT(s) { vuaXong = s; trangThai(); clearTimeout(henTT); henTT = setTimeout(function () { vuaXong = ''; trangThai(); }, 2500); }
 function trangThai() {
+  document.body.classList.toggle('danglay', dangLay);
   var n = dangGui.concat(hangCho).filter(function (o) { return !o.kem; }).length, e = $('#tt'), loai = '', chu = '', pt = null;
   if (n && soLanHong >= 3) { loai = 'hong'; chu = 'Chưa lưu được ' + n + ' thay đổi. ' + (VO ? 'App sẽ tự gửi lại khi có mạng.' : 'Đừng đóng app.'); }
   else if (n) { loai = 'luu'; chu = soLanHong ? 'Mạng yếu, đang thử lại…' : n > 1 ? 'Đang lưu ' + n + ' thay đổi…' : 'Đang lưu…'; }
   else if (dangDoc) { loai = 'doc'; chu = 'Đang đọc email mới…'; }
   else if (dangNhap) { var c = S.cu || {}; loai = c.tong ? 'nhap' : 'tim'; pt = c.tong ? Math.max(3, (c.tong - c.con) / c.tong * 100) : null; chu = c.tong ? 'Đang nhập biên lai cũ: ' + so(c.tong - c.con) + '/' + so(c.tong) + ' email' : 'Đang tìm biên lai cũ…'; }
   else if (vuaXong) { loai = 'xong'; chu = vuaXong; }
-  else if (dangLay) { loai = 'lay'; chu = 'Đang cập nhật…'; }
   else if (treLay) { loai = 'tre'; chu = treLay; }
   if (!loai) { document.body.classList.remove('cott'); loaiTT = ''; return; } // giữ chữ lúc thông báo trượt đi
   var hien = document.body.classList.contains('cott'), truoc = loaiTT, rong = hien ? e.offsetWidth : 0, o = $('#tt .chu');
@@ -1109,7 +1115,7 @@ function manTong(phan) {
   var kt = dc ? null : kyTruoc(a, b), dk = khoanDk(), db = ky === 'thang' && !dc && nay >= a && nay < b ? duBao(dk) : null;
   var sang = ky === 'ngay' ? iso(a) : chon, xem = dc ? trong(dc.a, dc.b) : ds, lon = tongChi(xem);
   function nutLui(ten, n, tat) { var e = h('button', { 'aria-label': ten, disabled: tat ? '' : null, on: function () { doi(n); } }, hinh(n < 0 ? 'trai' : 'phai')); e.firstChild.style.color = 'var(--chu)'; return e; }
-  var dauTrang = h('div', { class: 'dautrang' }, [h('h1', {}, h('button', { id: 'chonky', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': tenKy(a, b) + '. Bấm để đổi sang ngày, tuần, tháng hoặc năm', on: function () { menuKy(this, doiKieu); } }, [h('span', { txt: tenKy(a, b) }), hinh('xuong')])), h('div', { class: 'lui' }, [nutLui('Kỳ trước', -1), nutLui('Kỳ sau', 1, b > nay)])]);
+  var dauTrang = h('div', { class: 'dautrang' }, [h('h1', {}, h('button', { id: 'chonky', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': tenKy(a, b) + '. Bấm để đổi sang ngày, tuần, tháng hoặc năm', on: function () { menuKy(this, doiKieu); } }, [h('span', { txt: tenKy(a, b) }), hinh('xuong'), VO ? vongMoi() : ''])), h('div', { class: 'lui' }, [nutLui('Kỳ trước', -1), nutLui('Kỳ sau', 1, b > nay)])]);
   function doiKieu(x) { if (x === ky) return; if (chon) moc = tuIso(chon); else if (nay >= a && nay < b) moc = nay; ky = x; chon = ''; ve(); }
   var moiKieu = namy || ky === 'thang', thuKy = moiKieu ? tongThu(ds) : 0, dbDu = db && moiKieu ? duBaoDu(db, a) : null;
   function bieuCot() { return [h('div', { class: 'cot' }, cot.map(function (c) {
