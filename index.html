@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="0a1fdcb4707c">
+<meta name="ban" content="0a10d8a16680">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -910,7 +910,7 @@ function apDung(d, o) {
   } else if (o.o === 'dk') { // khoản định kỳ. t: 1 là đúng, 0 là không phải; b: ngày của kỳ được bỏ qua; q: ngày của lần trả tăng bất thường đã xem
     if (!o.k || typeof o.k !== 'string') throw new Error('Không tìm thấy khoản định kỳ này.');
     var e = d.dk[o.k] || {};
-    if ('t' in o) e.t = o.t ? 1 : 0;
+    if ('t' in o) { e.t = o.t ? 1 : 0; if (o.an && !o.t) e.an = 1; else delete e.an; } // an: xóa khỏi danh mục, không hiện ở mục Đã bỏ
     if (/^\d{4}-\d\d-\d\d$/.test(o.b || '')) e.b = o.b;
     if (/^\d{4}-\d\d-\d\d$/.test(o.q || '')) e.q = o.q;
     d.dk[o.k] = e;
@@ -1060,7 +1060,7 @@ function khoanDk() {
   conLai().forEach(function (t) { if (laChi(t) && duocDk(t)) { var k = khoaDk(t); (g[k] = g[k] || []).push(t); } });
   Object.keys(g).forEach(function (k) {
     var ds = g[k].sort(moiTruoc), t = ds[0], cd = S.dk[k] || {}, ngay = [];
-    if (cd.t === 0) { bo.push({ k: k, t: t }); return; }
+    if (cd.t === 0) { if (!cd.an) bo.push({ k: k, t: t }); return; }
     ds.forEach(function (x) { var n = x.t.slice(0, 10); if (ngay[ngay.length - 1] !== n) ngay.push(n); });
     var gan = ngay.slice(0, 7), cach = gan.slice(1).map(function (n, i) { return Math.round((tuIso(gan[i]) - tuIso(n)) / 864e5); });
     var dung = cach.filter(function (c) { return c >= 24 && c <= 37; }).length, manh = t.c === 'hoc' || MANH_DK.test(khongDau(t.p + ' ' + t.n)), ba = ds.slice(0, 3).map(function (x) { return x.a; });
@@ -2767,7 +2767,7 @@ function manDk() {
   })));
   ra.push(h('button', { class: 'nut nhe', txt: '+ Thêm khoản định kỳ', on: hopThemDk }));
   if (x.bo.length) ra.push(h('h2', { txt: 'Đã bỏ' }), h('div', { class: 'the' }, x.bo.map(function (d) {
-    return h('div', { class: 'dong' }, [h('span', { class: 'gi' }, h('b', { txt: tenDk(d.t) })), h('button', { class: 'lk', txt: 'Theo dõi lại', on: function () { ghi([{ o: 'dk', k: d.k, t: 1 }]); } })]);
+    return h('div', { class: 'dong' }, [h('span', { class: 'gi' }, h('b', { txt: tenDk(d.t) })), h('button', { class: 'lk', style: 'flex:none', txt: 'Theo dõi lại', on: function () { ghi([{ o: 'dk', k: d.k, t: 1 }]); } }), h('button', { class: 'lk do', style: 'flex:none', 'aria-label': 'Xóa ' + tenDk(d.t) + ' khỏi danh mục', txt: 'Xóa', on: function () { xoaDk(d.k); } })]);
   })));
   return ra;
 }
@@ -2790,6 +2790,8 @@ function hopThemDk() {
   hien('Thêm khoản định kỳ', [ds.length > 0 && h('label', { style: 'margin-top:0', txt: 'Chọn khoản đã trả trước đây' }), ds.length > 0 && hop,
     h('button', { class: ds.length ? 'nut nhe' : 'nut', txt: '+ Nhập khoản khác', on: function () { moTay(null, { dk: true, moi: 1 }); } })]);
 }
+/** Xóa khỏi danh mục khoản định kỳ. Khoản chi giữ nguyên, app không tự thêm lại. */
+function xoaDk(k) { var hoan = ghiHoan([{ o: 'dk', k: k, t: 0, an: 1 }]); if (hoan) { dongHop(); bao('Đã xóa khỏi danh mục. Các khoản chi vẫn còn.', hoan); } }
 function khoangTien(ds) { var a = ds.slice(0, 6).map(function (t) { return t.a; }), x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? '' : '. Từ ' + vnd(x) + ' đến ' + vnd(y); }
 function hopDk(d) {
   var tang = tangMoi(d);
@@ -2799,7 +2801,8 @@ function hopDk(d) {
     h('h2', { txt: 'Các lần đã trả' }), h('div', { class: 'the' }, d.ds.slice(0, 6).map(function (t) { return h('div', { class: 'dong', style: 'min-height:42px' }, [h('span', { class: 'gi', txt: tenNgay(t.t.slice(0, 10)) }), h('span', { class: 'tien so', txt: vnd(t.a) })]); })),
     d.loai !== 'sau' && !d.t.k && h('button', { class: 'nut', txt: 'Ghi khoản đã trả', on: function () { var x = { a: d.ds[0].a, n: laTay(d.t) ? tenDk(d.t) : d.t.n || '', c: d.t.c, w: cua(d.t), tay: true, ten: d.t.p, nt: traBang(d.t) }; if (laTay(d.t)) moTay(null, x); else moNhanh(NHANH.filter(function (q) { return q.ten === d.t.p; })[0] || { ten: d.t.p, c: d.t.c, rieng: 1 }, null, x); } }),
     d.loai !== 'sau' && h('button', { class: 'nut nhe', txt: 'Kỳ này không cần trả', on: doi({ o: 'dk', k: d.k, b: d.han }, 'Đã bỏ qua kỳ này.') }),
-    h('button', { class: 'nut nhe', style: 'color:var(--loi)', txt: 'Không phải khoản định kỳ', on: doi({ o: 'dk', k: d.k, t: 0 }, 'Đã bỏ khỏi khoản định kỳ.') })]);
+    h('button', { class: 'nut nhe', txt: 'Ngừng theo dõi', on: doi({ o: 'dk', k: d.k, t: 0 }, 'Đã chuyển xuống mục Đã bỏ.') }),
+    h('button', { class: 'nut xoa', txt: 'Xóa khỏi khoản định kỳ', on: function () { xoaDk(d.k); } })]);
 }
 
 /* nhóm app đã nhớ */
