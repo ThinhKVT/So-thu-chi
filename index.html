@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="be568656a07f">
+<meta name="ban" content="ea2f88fc8316">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -91,7 +91,8 @@ body[data-tab=tong] .tong{padding-top:12px;padding-bottom:13px}body[data-tab=ton
 .muc{height:7px;border-radius:4px;background:var(--ray);margin-top:6px;overflow:hidden}.muc i{display:block;height:100%;border-radius:4px;background:var(--nen2)}.muc.vuot i{background:var(--loinen)}.muc.gan i{background:#f59e0b}.muc.dat i{background:var(--thu)}
 .hangns{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hangns b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hangns .so{flex:none;font-size:13.5px}
 .dong small.cam{color:#b45309}#hop .bieu{margin-top:10px}
-.gat{flex:none;width:46px;height:28px;border-radius:15px;background:var(--mo);position:relative;transition:background .25s}.gat:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .3s var(--loxo)}[aria-checked=true]>.gat{background:var(--nen2)}[aria-checked=true]>.gat:after{translate:18px 0}
+.dong.dgat{padding-top:0;padding-bottom:0;gap:0}.dgat .gmo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;align-self:stretch;padding:9px 12px 9px 0;text-align:left}.dgat .gcong{flex:none;padding:12px 0 12px 12px;position:relative}.dgat .gcong:before{content:'';position:absolute;left:0;top:50%;height:30px;margin-top:-15px;width:1px;background:rgba(110,122,145,.35)}
+.gat{flex:none;display:block;width:46px;height:28px;border-radius:15px;background:var(--mo);position:relative;transition:background .25s}.gat:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .3s var(--loxo)}[aria-checked=true]>.gat{background:var(--nen2)}[aria-checked=true]>.gat:after{translate:18px 0}
 /* thu và chi */
 .thu{color:var(--thuchu)!important}.cham{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
 .gc{font-size:13px;color:var(--phu);margin:4px 0 0}.gc b{color:var(--chu)}
@@ -313,6 +314,7 @@ window.VO = (function () {
     });
   }
   /* Khóa app: nhờ điện thoại xác nhận chủ máy (WebAuthn). Mã PIN do điện thoại hỏi và kiểm tra, app chỉ nhận kết quả đúng hay sai. */
+  var dangHoi = false;
   function ngau(n) { return crypto.getRandomValues(new Uint8Array(n)); }
   function raChu(b) { return btoa(String.fromCharCode.apply(null, new Uint8Array(b))); }
   function tuChu(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
@@ -378,6 +380,13 @@ window.VO = (function () {
       if (doc(PIN)) khoaLai();
       var di = 0; document.addEventListener('visibilitychange', function () { if (document.hidden) di = Date.now(); else if (di && Date.now() - di > 60000 && doc(PIN)) khoaLai(); });
       if (!doc(PIN) && !doc(HOAN)) setTimeout(function () { if (S && !document.getElementById('hop').open) VO.hopKhoa(true); }, 1500);
+    },
+    /** Công tắc ở Cài đặt: hỏi mã khóa màn hình ngay. Không xác nhận được thì công tắc trở về như cũ. */
+    doiKhoa: function (bat) {
+      if (dangHoi) return; dangHoi = true;
+      (bat ? tao() : hoi().then(function () { ghi(PIN, ''); })).then(function () { dangHoi = false; ve(); bao(bat ? 'Đã bật khóa. Lần mở sau app sẽ hỏi mã.' : 'Đã tắt khóa app.'); }, function (e) {
+        dangHoi = false; ve(); bao(e && e.name === 'NotAllowedError' ? 'Chưa xác nhận được nên khóa vẫn đang ' + (bat ? 'tắt' : 'bật') + '.' : 'Điện thoại này chưa dùng được khóa. Hãy đặt mã khóa màn hình trong Cài đặt của điện thoại rồi thử lại.');
+      });
     },
     /** Bật hoặc tắt khóa. dau0: lời mời hiện một lần sau khi cập nhật. */
     hopKhoa: function (dau0) {
@@ -1630,6 +1639,12 @@ function manXep() {
 function dongCd(ten, phu, on) {
   return h(on ? 'button' : 'div', { class: 'dong', on: on }, [h('span', { class: 'gi' }, [h('b', { txt: ten }), h('small', { txt: phu })]), on ? hinh('phai') : null]);
 }
+/** Dòng Nhắc trên điện thoại: bấm chữ mở trang chọn việc cần nhắc, công tắc bật tắt tất cả. */
+function dongBatNhac() {
+  var f = S.nhac, n = LOAI_NHAC.filter(function (y) { return f[y[0]]; }).length;
+  return h('div', { class: 'dong dgat' }, [h('button', { type: 'button', class: 'gmo', on: function () { mo('nv'); } }, [h('span', { class: 'gi' }, [h('b', { txt: 'Nhắc trên điện thoại' }), h('small', { class: f.on && loiLich ? 'thieu' : null, txt: !f.on ? 'Hóa đơn, đáo hạn, hẹn trả' : loiLich ? 'Chưa gửi được, bấm để xem' : 'Đang nhắc ' + n + ' việc qua Google Lịch' })]), hinh('phai')]),
+    h('button', { type: 'button', class: 'gcong', role: 'switch', 'aria-label': 'Nhắc trên điện thoại', 'aria-checked': String(!!f.on), on: function (e) { var v = !f.on; e.currentTarget.setAttribute('aria-checked', String(v)); doiNhac('on', v); } }, h('i', { class: 'gat', 'aria-hidden': 'true' }))]);
+}
 function manCd() {
   var daXoa = S.tx.filter(function (t) { return t.x; }).length, nay = new Date().getFullYear(), cu = S.cu, dkCo = khoanDk().co.length, soNho = Object.keys(S.nho).length;
   var nam = h('select', { 'aria-label': 'Nhập từ năm' }, [1, 2, 3, 4, 5].map(function (n) { return h('option', { value: nay - n, txt: 'Từ đầu năm ' + (nay - n) }); })); nam.value = nay - 2;
@@ -1643,9 +1658,8 @@ function manCd() {
     dongCd('Bạn đang mở app là', TEN[TOI] + '. Khoản nhập tay sẽ ghi tên ' + TEN[TOI].toLowerCase()),
     dongCd('Email của vợ', S.lanVo ? 'Nhận gần nhất ' + new Date(S.lanVo).toLocaleString('vi-VN') : 'Chưa kết nối. Khoản chi của vợ cần nhập tay'),
     dongCd('Đang lưu', so(conLai().length) + ' giao dịch trong Google Drive của bạn')]),
-    VO ? h('div', { class: 'the', style: 'margin-top:10px' }, dongCd('Khóa app', VO.coKhoa() ? 'Đang bật. Mở app cần mã khóa màn hình' : 'Chưa bật. Dùng mã PIN hoặc vân tay của điện thoại', VO.hopKhoa)) : '',
+    h('div', { class: 'the', style: 'margin-top:10px' }, [VO && congTac('Khóa app', 'Hỏi mã PIN hoặc vân tay khi mở app', VO.coKhoa(), VO.doiKhoa), dongBatNhac()].filter(Boolean)),
     h('button', { class: 'nut', disabled: dangDoc ? '' : null, txt: dangDoc ? 'Đang đọc email…' : 'Đọc email ngay', on: docEmail }),
-    h('div', { class: 'the', style: 'margin-top:10px' }, dongCd('Nhắc trên điện thoại', S.nhac.on ? (loiLich ? 'Chưa gửi được lời nhắc, bấm để xem' : 'Đang nhắc qua Google Lịch') : 'Chưa bật. Nhắc hóa đơn, đáo hạn khi không mở app', function () { mo('nv'); })),
     h('h2', { txt: 'Thu nhập và vay mượn' }), h('div', { class: 'the' }, [
       dongCd('Khoản thu hằng tháng', lg.length ? lg.join(', ') : 'Lương và khoản thu đều mỗi tháng', function () { mo('luong'); }),
       dongCd('Sổ vay', nv ? nv + ' người chưa trả xong' : 'Ghi ai còn nợ ai', function () { mo('vay'); })]),
@@ -2639,15 +2653,16 @@ function bamChuoi(s) { var a = 5381, b = 52711; for (var i = 0; i < s.length; i+
 function guiLich(ep) {
   if (dangLich || !S || !S.nhac.on && !S.lich.co) return; if (loiLich && !ep) return;
   var ds = viecNhac(), b = S.nhac.on ? bamChuoi(JSON.stringify(ds)) : 'tat'; if (!ep && S.lich.bam === b) return;
-  dangLich = true; goi('apiLich', [ds, b], function (r) { dangLich = false; loiLich = ''; nhan(r); if (tab === 'nv') veNeuRanh(); if (ep) bao(S.nhac.on ? 'Đã xếp ' + ds.length + ' lời nhắc vào Google Lịch.' : 'Đã xóa các lời nhắc khỏi Google Lịch.'); }, function (m) { dangLich = false; loiLich = m; if (tab === 'nv') veNeuRanh(); if (ep) bao(m); });
+  dangLich = true; goi('apiLich', [ds, b], function (r) { dangLich = false; loiLich = ''; nhan(r); if (tab === 'nv' || tab === 'cd') veNeuRanh(); if (ep) bao(S.nhac.on ? 'Đã xếp ' + ds.length + ' lời nhắc vào Google Lịch.' : 'Đã xóa các lời nhắc khỏi Google Lịch.'); }, function (m) { dangLich = false; loiLich = m; if (tab === 'nv' || tab === 'cd') veNeuRanh(); if (ep) bao(m); });
 }
 function henGuiLich() { clearTimeout(henLich); henLich = setTimeout(function () { if (!hangCho.length && !dangGui.length) guiLich(); }, 5000); }
+/** Bật tắt một mục nhắc, dùng ở trang Nhắc trên điện thoại và ngay ở Cài đặt. */
+function doiNhac(k, v) { var f = S.nhac, o = { o: 'nhac' }; ['on', 'hd', 'dh', 'vay', 'tn', 'chot'].forEach(function (y) { o[y] = f[y] ? 1 : 0; }); o[k] = v ? 1 : 0; if (k === 'on' && v && !LOAI_NHAC.some(function (y) { return f[y[0]]; })) LOAI_NHAC.forEach(function (y) { o[y[0]] = 1; }); loiLich = ''; if (ghi([o])) { clearTimeout(henNv); henNv = setTimeout(function cho() { if (hangCho.length || dangGui.length || dangLich) henNv = setTimeout(cho, 800); else guiLich(true); }, k === 'on' ? 300 : 2500); } }
 function manNv() {
   var f = S.nhac;
-  function doi1(k, v) { var o = { o: 'nhac' }; ['on', 'hd', 'dh', 'vay', 'tn', 'chot'].forEach(function (y) { o[y] = f[y] ? 1 : 0; }); o[k] = v ? 1 : 0; if (k === 'on' && v && !LOAI_NHAC.some(function (y) { return f[y[0]]; })) LOAI_NHAC.forEach(function (y) { o[y[0]] = 1; }); loiLich = ''; if (ghi([o])) { clearTimeout(henNv); henNv = setTimeout(function cho() { if (hangCho.length || dangGui.length || dangLich) henNv = setTimeout(cho, 800); else guiLich(true); }, k === 'on' ? 300 : 2500); } }
-  var ra = [dauCon('Nhắc trên điện thoại'), h('div', { class: 'the' }, congTac('Nhắc qua Google Lịch', 'Lịch riêng tên Sổ thu chi, không đụng lịch khác', f.on, function (v) { doi1('on', v); }))];
+  var ra = [dauCon('Nhắc trên điện thoại'), h('div', { class: 'the' }, congTac('Nhắc qua Google Lịch', 'Lịch riêng tên Sổ thu chi, không đụng lịch khác', f.on, function (v) { doiNhac('on', v); }))];
   if (loiLich) ra.push(h('p', { class: 'nho thieu', role: 'alert', style: 'margin:10px 6px 0', txt: loiLich }));
-  if (f.on) { var n = viecNhac(); ra.push(h('h2', { txt: 'Nhắc những gì' }), h('div', { class: 'the' }, LOAI_NHAC.map(function (y) { return congTac(y[1], y[2], f[y[0]], function (v) { doi1(y[0], v); }); })));
+  if (f.on) { var n = viecNhac(); ra.push(h('h2', { txt: 'Nhắc những gì' }), h('div', { class: 'the' }, LOAI_NHAC.map(function (y) { return congTac(y[1], y[2], f[y[0]], function (v) { doiNhac(y[0], v); }); })));
     if (n.length) ra.push(h('h2', { txt: 'Sắp nhắc' }), h('div', { class: 'the' }, n.slice(0, 6).map(function (y) { return h('div', { class: 'dong', style: 'min-height:46px' }, [h('span', { class: 'gi' }, h('b', { style: 'white-space:normal', txt: y.n })), h('span', { class: 'nho so', txt: ngayGon(y.t) + ' ' + y.t.slice(11) })]); }))); }
   ra.push(h('p', { class: 'nho', style: 'margin:12px 6px 0', txt: 'Lời nhắc chỉ ghi tên việc, không ghi số tiền. App cập nhật lịch mỗi khi được mở, nên việc đã xong mà bạn chưa mở app thì vẫn có thể được nhắc. Vợ hoặc chồng muốn cùng nhận thì chia sẻ lịch Sổ thu chi trong Google Lịch.' }));
   return ra;
