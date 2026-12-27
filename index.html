@@ -198,6 +198,7 @@ button:disabled{cursor:default;opacity:.6}
 .otien{position:relative}.otien #st{padding-right:60px}.momay{position:absolute;right:5px;top:5px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:13px;color:var(--phu)}.momay[aria-expanded=true]{background:var(--ray);color:var(--chu)}.momay .mui{width:22px;height:22px;color:inherit}.momay path{stroke-width:1.9!important}
 .phep{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;padding:3px;border-radius:16px;background:var(--ray)}.phep[hidden]{display:none}.phep button{text-align:center;padding:0;color:var(--chu);min-height:40px;font-size:20px;font-weight:500;line-height:1;transition:scale .5s var(--loxo)}.phep button+button{box-shadow:-1px 0 0 var(--vien)}.phep button:active{scale:.92}
 .doi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.thieu{color:var(--loi)!important;font-weight:600}.khop{display:flex;gap:12px;align-items:center;margin:10px 0 0;padding:12px 14px}.khop input{flex:none;width:20px;height:20px;min-height:0;margin:0}.khop span{flex:1;min-width:0}.khop b{display:block;font-size:14px}.khop small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .haitra{display:grid;grid-template-columns:2fr 3fr;gap:9px;margin-top:14px}.haitra .ai{min-width:0}dialog .haitra .cua button{padding:0 2px}
 .kq{margin:7px 6px 0;font-size:18px;font-weight:700}.kq.hong{font-size:14px;font-weight:500;color:var(--loi)}
 .goiy{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}.goiy button{background:var(--nhat);color:var(--nhan);border-radius:14px;min-height:38px;padding:0;text-align:center;white-space:nowrap;font-size:14px;font-weight:600}
@@ -806,6 +807,7 @@ function apDung(d, o) {
     t.a = Math.round(o.a); t.t = o.t; t.c = o.c; t.n = String(o.n || '').slice(0, 200);
     t.p = t.n || NHOM_THU.concat(d.them).filter(function (n) { return n.id === o.c; })[0].ten;
     if (d.luong.some(function (y) { return y.id === o.l; })) t.l = o.l; else delete t.l;
+    if (o.nt === 'tien') t.nt = 'tien'; else delete t.nt; // nhận bằng tiền mặt; không ghi gì là vào tài khoản
   } else if (o.o === 'rut') { // rút tiền mặt nhập tay: từ tài khoản sang tiền mặt, không tính vào thu chi
     if (!/^rut\w+$/.test(o.id) || !(o.a > 0 && o.a < 1e11) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(o.t)) throw new Error('Số tiền hoặc ngày chưa đúng.');
     t = d.tx.filter(function (x) { return x.id === o.id; })[0];
@@ -832,6 +834,7 @@ function apDung(d, o) {
     ganVay(t); if (d.tx.indexOf(t) < 0) d.tx.push(t);
     delete t.x; if (o.w === 'vo') t.w = 'vo'; else delete t.w;
     t.a = Math.round(o.a); t.t = o.t; t.n = String(o.n || '').slice(0, 200); t.p = 'Sổ vay';
+    if (o.nt === 'tien') t.nt = 'tien'; else delete t.nt; // đưa hoặc nhận bằng tiền mặt
   } else if (o.o === 'gvay') { // khoản chuyển tiền thật ra là vay hoặc trả nợ. v rỗng: đưa về như cũ
     t = tim(o.id); if (t.h !== 'ra' && t.h !== 'vao') throw new Error('Khoản này không gắn vào sổ vay được.');
     if (o.v) { ganVay(t); if (t.h === 'ra') { t.c = 'bo'; t.m = 1; } }
@@ -1876,32 +1879,31 @@ function doiLoai(dang) {
 }
 /** Thêm hoặc sửa khoản thu. */
 function moThu(t, nhap) {
-  var g = nhap || t || {}, c = g.c || '', nay = iso(new Date()), a = oTien(g.a);
-  var d = h('input', { id: 'ng', type: 'date', max: t && t.t.slice(0, 10) > nay ? t.t.slice(0, 10) : nay }); d.value = g.t ? g.t.slice(0, 10) : nay;
+  var g = nhap || t || {}, c = g.c || '', a = oTien(g.a), ng = oNgay(g.t, 'Ngày nhận', 'Giờ nhận');
   var gc = h('input', { id: 'gc', maxlength: 200, placeholder: 'Ví dụ: tên người tặng' }); gc.value = g.n || '';
   var ai = chonCua(g.w || (t ? cua(t) : TOI), function () { xem(); }); ai.setAttribute('aria-label', 'Ai nhận');
+  var tra = hangTra(ai, nhap ? nhap.nt : t ? traBang(t) : 'tk', 'Nhận vào');
   var o = h('input', { type: 'checkbox', id: 'dk' }), cham = !!(nhap && nhap.cham); o.checked = nhap ? nhap.dk : !!(t && t.l); o.onchange = function () { cham = true; };
   function goc() { var n = gc.value.trim(); return n ? tenDk({ p: n }) : ''; } // "Lương tháng 1" và "Lương tháng 2" là cùng một khoản
   function trung() { return S.luong.filter(function (l) { return l.c === c && cua(l) === ai.lay() && khongDau(l.n) === khongDau(goc()); })[0]; }
   function xem() { if (!cham && !(t && t.l)) o.checked = !!trung(); }
   gc.oninput = xem;
-  var luoi = luoiNhom(c, function (x) { c = x; xem(); }, function () { hopNhom(null, function (id) { moThu(t, { c: id || c, a: a.value, t: d.value, n: gc.value, w: ai.lay(), dk: o.checked, cham: cham }); }, 'thu'); }, true);
+  var luoi = luoiNhom(c, function (x) { c = x; xem(); }, function () { hopNhom(null, function (id) { moThu(t, { c: id || c, a: a.value, t: ng.lay() || g.t, n: gc.value, w: ai.lay(), nt: tra.nt(), dk: o.checked, cham: cham }); }, 'thu'); }, true);
   function luu() {
     if (!a.tien()) { bao(a.loi() || 'Bạn nhập số tiền trước nhé.'); a.focus(); return; }
-    if (!d.value || d.value > d.max) { bao('Bạn chọn lại ngày nhé, không chọn ngày ở tương lai.'); return; }
+    var luc = ng.lay(); if (!luc) { bao('Bạn chọn lại ngày nhé, không chọn ngày ở tương lai.'); return; }
     if (!c) { bao('Bạn chọn một nhóm thu nhé.'); return; }
-    var n = new Date(), gio = t ? t.t.slice(11) : d.value === nay ? hai(n.getHours()) + ':' + hai(n.getMinutes()) : '12:00', ds = [], cu = t && t.l && S.luong.filter(function (l) { return l.id === t.l; })[0], l = '';
+    var ds = [], cu = t && t.l && S.luong.filter(function (l) { return l.id === t.l; })[0], l = '';
     if (o.checked) {
       var y = cu || trung(); l = y ? y.id : 'l' + Date.now().toString(36);
-      if (!y || cu) ds.push({ o: 'luong', id: l, c: c, w: ai.lay(), n: goc(), ng: y ? null : +d.value.slice(8), s: y ? null : d.value.slice(0, 7), kem: 1 });
+      if (!y || cu) ds.push({ o: 'luong', id: l, c: c, w: ai.lay(), n: goc(), ng: y ? null : +luc.slice(8, 10), s: y ? null : luc.slice(0, 7), kem: 1 });
     } else if (cu) ds.push({ o: 'xoaluong', id: cu.id, kem: 1 });
-    ds.push({ o: 'thu', id: t ? t.id : 'thu' + Date.now(), a: a.tien(), t: d.value + 'T' + gio, c: c, w: ai.lay(), n: gc.value.trim(), l: l });
-    if (ghi(ds)) { dongHop(); if (d.value !== nay) bao('Đã ghi vào ' + tenNgay(d.value).toLowerCase() + '.'); }
+    ds.push({ o: 'thu', id: t ? t.id : 'thu' + Date.now(), a: a.tien(), t: luc, c: c, w: ai.lay(), n: gc.value.trim(), l: l, nt: tra.nt() });
+    if (ghi(ds)) { dongHop(); baoNgay(luc); }
   }
   a.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); luu(); } };
   hien(t ? 'Sửa khoản thu' : 'Thêm khoản', [!t && doiLoai('thu'), h('label', { for: 'st', txt: 'Số tiền (đồng)' }), a.khoi,
-    h('div', { class: 'o2nua' }, [h('div', {}, [h('label', { for: 'ng', txt: 'Ngày nhận' }), d]), h('div', {}, [h('label', { txt: 'Ai nhận' }), ai])]),
-    h('label', { txt: 'Nhóm thu' }), luoi, h('label', { for: 'gc', txt: 'Ghi chú' }), gc, h('label', { class: 'tick be' }, [o, h('span', { txt: 'Khoản phát sinh hàng tháng' })]),
+    ng, tra, h('label', { txt: 'Nhóm thu' }), luoi, h('label', { for: 'gc', txt: 'Ghi chú' }), gc, h('label', { class: 'tick be' }, [o, h('span', { txt: 'Khoản phát sinh hàng tháng' })]),
     h('button', { class: 'nut luudinh', txt: 'Lưu', on: luu }), t && nutXoa(t)]);
 }
 
@@ -1965,7 +1967,7 @@ function moVay(t, san, ve1) {
   if (v && v !== '+' && ds.indexOf(nguoiVay(v)) < 0) ds.unshift(nguoiVay(v));
   var a = !bl && oTien(g.a), d = !bl && h('input', { id: 'ng', type: 'date', max: nay }), han = h('input', { id: 'han', type: 'date' }), ten = h('input', { id: 'tn', maxlength: 40, placeholder: 'Ví dụ: Anh Nam', autocomplete: 'off', style: 'margin-top:7px', 'aria-label': 'Tên người mới' });
   if (d) d.value = g.t ? g.t.slice(0, 10) : nay;
-  var gc = !bl && h('input', { id: 'gc', maxlength: 200, placeholder: 'Ví dụ: sửa xe' }), ai = !bl && chonCua(t ? cua(t) : TOI); if (gc) gc.value = g.n || ''; if (ai) ai.setAttribute('aria-label', 'Tiền của ai');
+  var gc = !bl && h('input', { id: 'gc', maxlength: 200, placeholder: 'Ví dụ: sửa xe' }), ai = !bl && chonCua(t ? cua(t) : TOI); if (gc) gc.value = g.n || ''; if (ai) ai.setAttribute('aria-label', 'Tiền của ai'); var tra = ai && hangTra(ai, t ? traBang(t) : 'tk', 'Tiền vay lấy từ hoặc nhận vào');
   var nhanNgay = h('label', { for: 'ng' }), oHan = h('div', {}, [h('label', { for: 'han', txt: 'Hẹn trả (nếu có)' }), han]), nhac = h('p', { class: 'nhac', role: 'status' });
   if (bl && !t.v) ten.value = t.p;
   var lo = h('div', { class: 'luoi doi4' }, loai.map(function (k) { return h('button', { type: 'button', 'data-id': k, on: function () { vl = k; xem(); } }, [h('span', { 'aria-hidden': 'true', txt: LOAI_VAY[k].icon }), LOAI_VAY[k].ten]); }));
@@ -1987,12 +1989,12 @@ function moVay(t, san, ve1) {
     var x = { v: v === '+' ? 'v' + Date.now().toString(36) : v, vl: vl, ten: ten.value.trim() }, n = new Date();
     if (vl === 'cho' || vl === 'di') x.han = han.value;
     if (bl) { x.o = 'gvay'; x.id = t.id; var hoan = ghiHoan([x]); if (!hoan) return; (ve1 || dongHop)(); bao(tenVay(t) + ': đã đưa vào Sổ vay, không tính vào thu chi.', hoan); return; }
-    x.o = 'vay'; x.id = t ? t.id : 'vay' + Date.now(); x.a = a.tien(); x.t = d.value + 'T' + (t ? t.t.slice(11) : d.value === nay ? hai(n.getHours()) + ':' + hai(n.getMinutes()) : '12:00'); x.n = gc.value.trim(); x.w = ai.lay();
+    x.o = 'vay'; x.id = t ? t.id : 'vay' + Date.now(); x.a = a.tien(); x.t = d.value + 'T' + (t ? t.t.slice(11) : d.value === nay ? hai(n.getHours()) + ':' + hai(n.getMinutes()) : '12:00'); x.n = gc.value.trim(); x.w = ai.lay(); x.nt = tra.nt();
     if (ghi([x])) { dongHop(); bao('Đã ghi vào Sổ vay.'); }
   }
   hien(bl ? 'Đưa vào Sổ vay' : t ? 'Sửa khoản vay' : 'Ghi khoản vay', [bl && h('p', { class: 'nho', style: 'margin:0', txt: t.p + ', ' + vnd(t.a) + ', ' + tenNgay(t.t.slice(0, 10)).toLowerCase() + '. Khoản này sẽ không tính vào thu chi.' }),
     h('label', { txt: 'Loại' }), lo, h('label', { txt: 'Với ai' }), ng, ten, a && h('label', { for: 'st', txt: 'Số tiền (đồng)' }), a && a.khoi, nhac,
-    h('div', { class: bl ? '' : 'o2nua' }, [d && h('div', {}, [nhanNgay, d]), oHan].filter(Boolean)), ai && h('label', { txt: 'Tiền của ai' }), ai, gc && h('label', { for: 'gc', txt: 'Ghi chú' }), gc,
+    h('div', { class: bl ? '' : 'o2nua' }, [d && h('div', {}, [nhanNgay, d]), oHan].filter(Boolean)), tra, gc && h('label', { for: 'gc', txt: 'Ghi chú' }), gc,
     h('button', { class: 'nut luudinh', txt: 'Lưu', on: luu }), bl && t.v && h('button', { class: 'nut xoa', txt: 'Bỏ khỏi Sổ vay', on: function () { var hoan = ghiHoan([{ o: 'gvay', id: t.id, v: '' }]); if (!hoan) return; (ve1 || dongHop)(); bao('Đã bỏ khỏi Sổ vay.', hoan); } }), !bl && t && nutXoa(t)]);
   xem(true);
 }
@@ -2017,14 +2019,14 @@ function tenTs(a) { return a.l === 'cp' ? a.ma : a.l === 'tkiem' ? a.noi || 'S�
 function giaTs(a) { var x = a.l === 'cp' && S.gia[a.ma]; return x && !(a.g && a.gl > x.l) ? x.g : a.g || 0; }
 /** Rút tiền mặt: nhập tay, hoặc biên lai ngân hàng có nội dung rút tiền, ATM và không tính vào chi. */
 function laRut(t) { return t.h === 'rut' || t.h === 'ra' && t.c === 'bo' && !t.v && !t.q && /\b(rut tien|atm)\b/i.test(khongDau(t.n + ' ' + t.p)); }
-/** Khoản chi này trả bằng tiền mặt ('tien') hay tài khoản ('tk'). */
+/** Khoản này dùng tiền mặt ('tien') hay tài khoản ('tk'). */
 function traBang(t) { return t.s === 'Tiền mặt' || t.nt === 'tien' ? 'tien' : 'tk'; }
 /** Khoản này làm ngăn tiền nào thay đổi bao nhiêu: [ngăn, số tiền], hoặc null. Khoản rút tiền thì tính riêng ở tienGiua. */
 function dongTien(t) {
   if (t.x) return null;
   if (t.q) return [t.nt === 'tien' ? 'tien' : 'tk', t.vl === 'ban' ? t.a : -t.a];
-  if (t.v) return ['tk', t.vl === 'di' || t.vl === 'thu' ? t.a : -t.a];
-  if (laThu(t)) return ['tk', t.a];
+  if (t.v) return [traBang(t), t.vl === 'di' || t.vl === 'thu' ? t.a : -t.a];
+  if (laThu(t)) return [traBang(t), t.a];
   return laChi(t) ? [traBang(t), -t.a] : null;
 }
 /** Tổng thay đổi của ngăn tiền a trong [tu, den). Chỉ có một ngăn thì ngăn đó nhận mọi khoản. */
@@ -2036,7 +2038,16 @@ function tienGiua(a, tu, den) {
 /** Mua trừ bán của một tài sản trong [tu, den): theo tiền, hoặc theo số lượng nếu k = 'sl'. */
 function muaGiua(id, tu, den, k) { return S.tx.reduce(function (s, t) { return t.x || t.q !== id || t.t < tu || t.t >= den ? s : s + (t.vl === 'ban' ? -1 : 1) * (t[k || 'a'] || 0); }, 0); }
 function slTs(a) { return (a.sl || 0) + muaGiua(a.id, '', '9', 'sl'); }
-function giaTriTs(a) { return Math.round(laTien(a.l) ? (a.v || 0) + tienGiua(a, a.t0 || '', '9') : a.l === 'no' ? a.v || 0 : theoGia(a.l) ? slTs(a) * giaTs(a) : (a.v || 0) + muaGiua(a.id, '', '9')); }
+function giaGoc(a) { return Math.round(laTien(a.l) ? (a.v || 0) + tienGiua(a, a.t0 || '', '9') : a.l === 'no' ? a.v || 0 : theoGia(a.l) ? slTs(a) * giaTs(a) : (a.v || 0) + muaGiua(a.id, '', '9')); }
+/** Giá trị hiện tại. Tiền mặt và tài khoản thấp nhất là 0; phần sổ tính ra âm là lechTs. */
+function giaTriTs(a) { var v = giaGoc(a); return laTien(a.l) ? Math.max(0, v) : v; }
+function lechTs(a) { return a && laTien(a.l) ? Math.max(0, -giaGoc(a)) : 0; }
+/** Kiểm tra lấy a đồng ra khỏi ngăn l vào lúc t. bu: phần của chính khoản đang sửa. Trả về null nếu không cần kiểm tra. */
+function duTien(l, a, t, bu) {
+  var ng = S.ts.filter(function (y) { return laTien(y.l); }), n = ng.filter(function (y) { return y.l === l; })[0] || ng.length === 1 && ng[0];
+  if (!n) return null; if (n.t0 && t < n.t0) return { ten: nhomTs(n.l).ten, truoc: 1 };
+  var co = Math.max(0, giaGoc(n) + (bu || 0)); return { ten: nhomTs(n.l).ten, co: co, con: co - a };
+}
 /** Người khác nợ mình và mình nợ người khác, tính đến trước lúc den. */
 function vayDen(den) {
   var no = {}, r = { cvay: 0, dvay: 0 };
@@ -2052,7 +2063,7 @@ function taiSan(m) {
     // số nhập lúc c.l, cộng trừ phần phát sinh từ lúc đó đến cuối tháng (hoặc ngược lại nếu chốt sang tháng sau)
     Object.keys(c.v).forEach(function (id) {
       var y = c.v[id], a = S.ts.filter(function (z) { return z.id === id; })[0] || { id: id, l: y[1] };
-      v[id] = [y[0] + (laTien(y[1]) ? tienGiua(a, luc, het) - tienGiua(a, het, luc) : y[1] === 'no' ? 0 : muaGiua(id, luc, het) - muaGiua(id, het, luc)), y[1]];
+      v[id] = [laTien(y[1]) ? Math.max(0, y[0] + tienGiua(a, luc, het) - tienGiua(a, het, luc)) : y[0] + (y[1] === 'no' ? 0 : muaGiua(id, luc, het) - muaGiua(id, het, luc)), y[1]];
     });
     S.ts.forEach(function (a) { if (!v[a.id] && !laTien(a.l)) { var x = muaGiua(a.id, luc, het); if (x) v[a.id] = [x, a.l]; } });
   }
@@ -2106,7 +2117,7 @@ function sapDaoHan() {
 function dsTs(l) { return S.ts.filter(function (a) { return a.l === l && (laTien(l) || giaTriTs(a) || theoGia(l) && slTs(a) > 0 && !giaTs(a)); }).sort(function (x, y) { return giaTriTs(y) - giaTriTs(x); }); }
 function phuTs(l) {
   var ds = dsTs(l), h0;
-  if (l === 'tk') return 'Gộp các ngân hàng'; if (l === 'tien') return 'Cả nhà'; if (l === 'cvay' || l === 'dvay') return 'Lấy từ Sổ vay';
+  var lc = laTien(l) && lechTs(ds[0]); if (lc) return 'Sổ đang lệch' + (cheSo ? ', ' : ' ' + vnd(lc) + ', ') + 'bấm để sửa'; if (l === 'tk') return 'Gộp các ngân hàng'; if (l === 'tien') return 'Cả nhà'; if (l === 'cvay' || l === 'dvay') return 'Lấy từ Sổ vay';
   if (l === 'vang') return ds.map(function (a) { return soLe(slTs(a)) + ' ' + (a.dv || 'chỉ'); }).join(', ');
   if (l === 'nte') return ds.map(function (a) { return soLe(slTs(a)) + ' ' + a.dv; }).join(', ');
   if (l === 'cp') return ds.map(tenTs).join(', ');
@@ -2145,7 +2156,7 @@ function manTs() {
   function xepLoai(ds) { return ds.sort(function (x, y) { return (q.loai[y] || 0) - (q.loai[x] || 0); }); }
   function hangLoai(l) {
     var n = lech(l), xau = l === 'no' || l === 'dvay', bam = q.song && (VAY_TS[l] || dsTs(l).length);
-    return h(bam ? 'button' : 'div', { class: 'dong', on: bam ? function () { moLoaiTs(l); } : null }, [icTs(l), h('span', { class: 'gi' }, [h('b', { txt: nhomTs(l).ten }), q.song && h('small', { txt: phuTs(l) })].filter(Boolean)),
+    return h(bam ? 'button' : 'div', { class: 'dong', on: bam ? function () { moLoaiTs(l); } : null }, [icTs(l), h('span', { class: 'gi' }, [h('b', { txt: nhomTs(l).ten }), q.song && h('small', { class: laTien(l) && lechTs(dsTs(l)[0]) ? 'thieu' : null, txt: phuTs(l) })].filter(Boolean)),
       h('span', { style: 'text-align:right;flex:none' }, [h('div', { class: 'tien so', txt: che(q.loai[l]) }), n && !cheSo ? h('div', { class: 'nho so' + mauDau(xau ? -n : n), txt: (n > 0 ? '+' : '−') + so(Math.abs(n)) }) : null])]);
   }
   var laNo = function (l) { return l === 'no' || l === 'dvay'; }, loai = Object.keys(q.loai).filter(function (l) { return q.loai[l] || q.song && laTien(l); });
@@ -2213,12 +2224,34 @@ function hopThemTs(nguon, ve1) {
   nut.push(h('button', { type: 'button', class: 'moi', txt: '+ Nhóm mới', on: function () { hopNhom(null, function (id) { id ? hopTs(null, id, { nguon: nguon, ve: ve1 }) : hopThemTs(nguon, ve1); }, 'ts'); } }));
   hien(nguon ? 'Đã mua gì?' : 'Thêm khoản', [!nguon && doiLoai('ts'), nguon ? h('p', { class: 'nho', style: 'margin:0 0 10px', txt: nguon.p + ', ' + vnd(nguon.a) }) : h('label', { txt: 'Loại tài sản' }), h('div', { class: 'luoi' }, nut), !nguon && h('p', { class: 'nho', style: 'margin:10px 4px 0', txt: 'Khoản nợ là nợ ngân hàng, trả góp. Vay mượn người quen thì ghi ở Cho vay, đi vay trong Sổ vay.' })]);
 }
-/** Các khoản chuyển tiền gần đây có thể là tiền mua (h = 'ra') hoặc tiền bán ('vao'). */
-function khoanGan(kieu, a) { var tu = iso(cong(new Date(), -45)); return conLai().filter(function (t) { return t.h === kieu && !t.q && !t.v && t.t >= tu && !/^(tay|anh)/.test(t.id) && t.a >= 100000; }).sort(function (x, y) { return a ? Math.abs(x.a - a) - Math.abs(y.a - a) : y.a - x.a; }).slice(0, 8); }
-/** Ô chọn tiền lấy từ đâu hoặc về đâu. lay(): {tx} hoặc {nt}. */
-function oNguon(kieu, san) {
-  var e = h('select', { id: 'nguon' }); function xep(a) { var cu = e.value; e.replaceChildren.apply(e, [h('option', { value: 'tk', txt: 'Tài khoản' }), h('option', { value: 'tien', txt: 'Tiền mặt' })].concat(khoanGan(kieu, a).length ? h('optgroup', { label: 'Khoản đã có trong sổ' }, khoanGan(kieu, a).map(function (t) { return h('option', { value: t.id, txt: ngayGon(t.t) + ', ' + vnd(t.a) + ', ' + t.p.slice(0, 26) }); })) : [])); e.value = cu || 'tk'; if (e.selectedIndex < 0) e.value = 'tk'; }
-  xep(san); e.xep = xep; e.tx = function () { return S.tx.filter(function (t) { return t.id === e.value; })[0]; }; return e;
+/** Khoản ngân hàng đã có trong sổ đúng bằng số tiền a, cách ngày đó không quá 3 ngày. kieu: 'ra' là tiền mua, 'vao' là tiền bán. */
+function khoanKhop(kieu, a, ngay) {
+  if (!a || !ngay) return []; var x = tuIso(ngay), tu = iso(cong(x, -3)), den = iso(cong(x, 4));
+  return conLai().filter(function (t) { return t.h === kieu && t.a === a && !t.q && !t.v && t.s !== 'Shopee' && !/^(tay|anh)/.test(t.id) && t.t >= tu && t.t < den; }).sort(moiTruoc).slice(0, 3);
+}
+/** Chọn tiền lấy từ đâu hoặc về đâu: Tài khoản, Tiền mặt, hoặc khoản chuyển khớp đã có trong sổ.
+    e.value: 'tk' hoặc 'tien'; e.tx(): khoản đã đánh dấu; e.thieu: không đủ tiền; e.xem(a, ngay): tính lại; e.doi: báo khi bấm. */
+function oNguon(kieu) {
+  var tr = '', khoi = h('div', {}), ghi = h('p', { class: 'nho so', role: 'status', style: 'margin:8px 6px 0' });
+  var chon = chonMot('nguon', kieu === 'ra' ? 'Tiền lấy từ' : 'Tiền về', [['tk', 'Tài khoản'], ['tien', 'Tiền mặt']], 'tk', function (y) { e.value = y; e.doi(); });
+  var e = h('div', { id: 'nguon' }, [chon, khoi, ghi]); e.value = 'tk'; e.thieu = false; e.doi = function () {};
+  e.tx = function () { return tr ? S.tx.filter(function (t) { return t.id === tr; })[0] : null; };
+  e.xem = function (a, ngay, dong) {
+    var ds = e.value === 'tk' ? khoanKhop(kieu, a, ngay) : [], khoa = ds.map(function (t) { return t.id; }).join();
+    if (!ds.some(function (t) { return t.id === tr; })) tr = '';
+    if (khoi.dataset.k !== khoa) { khoi.dataset.k = khoa; khoi.replaceChildren.apply(khoi, ds.map(function (t) {
+      var o = h('input', { type: 'checkbox', 'data-id': t.id }); o.onchange = function () { tr = o.checked ? t.id : ''; e.doi(); };
+      return h('label', { class: 'the khop' }, [o, h('span', {}, [h('b', { txt: 'Dùng khoản chuyển đã có trong sổ' }), h('small', { class: 'nho', txt: vnd(t.a) + ', ' + tenNgay(t.t.slice(0, 10)).toLowerCase() + ', ' + t.p })])]);
+    })); }
+    khoi.querySelectorAll('input').forEach(function (o) { o.checked = o.dataset.id === tr; });
+    var nay = iso(new Date()), d = kieu === 'ra' && !tr && ngay ? duTien(e.value, a, ngay === nay ? bayGio() : ngay + 'T12:00') : null, chu = '';
+    e.thieu = !!(d && a && d.con < 0);
+    if (tr) chu = kieu === 'ra' ? 'Khoản này đã có trong sổ nên không trừ thêm lần nữa.' : 'Khoản này đã có trong sổ nên không cộng thêm lần nữa.';
+    else if (ds.length) chu = 'Nếu đúng là khoản này thì đánh dấu, để không bị ' + (kieu === 'ra' ? 'trừ' : 'cộng') + ' hai lần. ';
+    if (d) chu += d.truoc ? 'Ngày này trước lúc bạn nhập số dư nên không trừ vào ' + d.ten + '.' : e.thieu ? d.ten + ' chỉ có ' + vnd(d.co) + ', thiếu ' + vnd(-d.con) + '.' : 'Đang có ' + vnd(d.co) + (a ? ', sau khi ' + (dong || 'mua') + ' còn ' + vnd(d.con) : '') + '.';
+    ghi.textContent = chu; ghi.hidden = !chu; ghi.classList.toggle('thieu', e.thieu);
+  };
+  return e;
 }
 var KY_HAN = [1, 2, 3, 6, 9, 12, 13, 15, 18, 24, 36], TIEN_NGOAI = ['USD', 'EUR', 'JPY', 'GBP', 'AUD', 'CAD', 'SGD', 'KRW', 'CNY', 'THB', 'TWD', 'CHF'];
 /** Thêm hoặc sửa một tài sản. x: {nguon: khoản chuyển tiền dùng để mua, ve: quay lại đâu}. */
@@ -2235,15 +2268,16 @@ function hopTs(a, l, x) {
   var han = l === 'tp' ? h('input', { id: 'han', type: 'date' }) : null; if (han) han.value = a && a.han || '';
   var coMua = !a && !T && l !== 'no', cach = x.nguon ? 'mua' : 'co', nguon = coMua && !x.nguon ? oNguon('ra') : null, tra = coMua && G ? oTienNho('tra', x.nguon ? x.nguon.a : 0) : null, chamTra = !!x.nguon;
   var nm = coMua && !x.nguon && !noi ? h('input', { id: 'nm', type: 'date', max: nay }) : null; if (nm) nm.value = nay;
-  var tomtat = h('div', { style: 'margin-top:10px' }), trangGia = h('p', { class: 'nho', role: 'status', style: 'margin:7px 6px 0' }), oMua = h('div', {}, [nguon && h('label', { for: 'nguon', txt: 'Tiền lấy từ' }), nguon, nguon && h('p', { class: 'nho', style: 'margin:7px 6px 0', txt: 'Nếu khoản chuyển tiền này đã có trong sổ thì chọn đúng khoản đó, để không bị trừ hai lần.' }), nm && nhanO('Ngày mua', nm), tra && nhanO('Số tiền đã trả', tra)].filter(Boolean));
+  var tomtat = h('div', { style: 'margin-top:10px' }), trangGia = h('p', { class: 'nho', role: 'status', style: 'margin:7px 6px 0' }), oMua = h('div', {}, [nm && nhanO('Ngày mua', nm), tra && nhanO('Số tiền đã trả', tra), nguon && h('label', { txt: 'Tiền lấy từ' }), nguon].filter(Boolean));
   function dong(b, c) { return h('div', { class: 'dongso' }, [h('span', { txt: b }), h('b', { class: 'so', txt: c })]); }
   function giaTri() { return G ? Math.round(sl.so() * g.tien()) : v.tien(); }
   function xem() {
-    var k = [], t = nguon && nguon.tx();
+    var k = [];
     if (G && sl.so() && g.tien()) k.push(dong('Thành tiền', vnd(giaTri())));
     if (noi) { var y = { l: 'tkiem', ng: ng.value, kh: +kh.value || 0, ls: ls.so() }, h0 = daoHan(y); if (h0) k.push(dong('Ngày đáo hạn', h0.split('-').reverse().join('/'))); if (laiTk(y, v.tien())) k.push(dong('Lãi dự kiến', vnd(laiTk(y, v.tien())))); }
-    tomtat.replaceChildren.apply(tomtat, k); oMua.hidden = cach !== 'mua'; if (nm) nm.parentNode.hidden = !!t;
-    if (tra && !chamTra) tra.dat(t ? t.a : giaTri()); if (tra) tra.parentNode.hidden = !!t || !!x.nguon;
+    tomtat.replaceChildren.apply(tomtat, k); oMua.hidden = cach !== 'mua';
+    if (tra && !chamTra) tra.dat(giaTri()); if (tra) tra.parentNode.hidden = !!x.nguon;
+    if (nguon) { nguon.xem(tra ? tra.tien() : giaTri(), (noi ? ng : nm).value, noi ? 'gửi' : 'mua'); nutLuu.disabled = cach === 'mua' && nguon.thieu; }
   }
   function layG() { // hỏi giá Vietstock ngay khi gõ xong mã
     var m = ma.value.trim().toUpperCase(); ma.value = m; if (!/^[A-Z0-9]{3,10}$/.test(m) || layG.cu === m) return; layG.cu = m;
@@ -2252,7 +2286,7 @@ function hopTs(a, l, x) {
     goi('apiGia', [[m]], function (r) { nhan(r); if (ma.value.trim().toUpperCase() !== m || !trangGia.isConnected) return; var y = S.gia[m]; if (y) { g.dat(y.g); trangGia.textContent = 'Giá Vietstock ' + ngayGio(y.t) + '.'; } else trangGia.textContent = 'Không thấy giá ' + m + ' trên Vietstock. Bạn kiểm tra lại mã, hoặc tự nhập giá.'; xem(); }, function () { layG.cu = ''; trangGia.textContent = 'Chưa lấy được giá. Bạn tự nhập giá, app sẽ lấy lại sau.'; });
   }
   if (ma) { ma.style.textTransform = 'uppercase'; ma.onchange = layG; if (a && S.gia[a.ma]) trangGia.textContent = 'Giá Vietstock ' + ngayGio(S.gia[a.ma].t) + '.'; }
-  [sl, g, v, ls].forEach(function (e) { if (e) e.addEventListener('input', xem); }); [ng, kh, nguon].forEach(function (e) { if (e) e.addEventListener('change', xem); }); if (tra) tra.addEventListener('input', function () { chamTra = true; }); if (nguon) nguon.addEventListener('focus', function () { nguon.xep(giaTri()); });
+  [sl, g, v, ls].forEach(function (e) { if (e) e.addEventListener('input', xem); }); [ng, kh, nm].forEach(function (e) { if (e) e.addEventListener('change', xem); }); if (tra) tra.addEventListener('input', function () { chamTra = true; xem(); }); if (nguon) nguon.doi = xem; var nutLuu = h('button', { class: 'nut luudinh', txt: 'Lưu', on: luu });
   function luu() {
     if (ten && l !== 'vang' && !ten.value.trim()) { bao('Bạn nhập tên nhé.'); ten.focus(); return; }
     if (ma && !/^[A-Z0-9]{3,10}$/.test(ma.value.trim().toUpperCase())) { bao('Bạn nhập mã cổ phiếu, ví dụ VNM.'); ma.focus(); return; }
@@ -2261,12 +2295,13 @@ function hopTs(a, l, x) {
     if (v && !v.tien() && !(T || l === 'no')) { bao(v.loi() || 'Bạn nhập số tiền trước nhé.'); v.focus(); return; }
     if (v && v.loi()) { bao(v.loi()); return; }
     if (noi && (!ng.value || ng.value > nay)) { bao('Bạn chọn lại ngày gửi nhé.'); return; }
-    if (T && a && v.tien() === gt) return dongHop();
+    if (T && a && v.tien() === gt && !lechTs(a)) return dongHop();
+    if (nguon && cach === 'mua' && nguon.thieu) return;
     var id = a ? a.id : T ? 'ts' + l : 'ts' + Date.now().toString(36), mua = coMua && cach === 'mua', t = x.nguon || mua && nguon && nguon.tx(), o = { o: 'ts', id: id, l: l }, luc = bayGio(), traA = t ? t.a : tra ? tra.tien() : giaTri();
     if (mua && !t && !traA) { bao('Bạn nhập số tiền đã trả nhé.'); return; }
     if (mua && nm && !t && (!nm.value || nm.value > nay)) { bao('Bạn chọn lại ngày mua nhé.'); return; }
     if (ten) o.ten = ten.value.trim(); if (ma) o.ma = ma.value.trim().toUpperCase(); if (dv) o.dv = dv.value; if (han) o.han = han.value; if (noi) { o.noi = noi.value.trim(); o.ls = ls.so() || ''; o.ng = ng.value; o.kh = +kh.value || ''; }
-    if (T) { o.v = v.tien(); o.t0 = luc; }
+    if (T) { o.v = v.tien() - (a || !S.ts.some(function (y) { return laTien(y.l); }) ? tienGiua({ l: l, t0: '' }, luc, '9') : 0); o.t0 = luc; } // khoản ghi trong cùng phút đã nằm trong số vừa nhập
     else if (G) { o.sl = mua ? 0 : sl.so() - (a ? muaGiua(id, '', '9', 'sl') : 0); var tu0 = S.gia[o.ma]; if (g.tien() !== (l === 'cp' && tu0 ? tu0.g : dangG) || !a && l !== 'cp') { o.g = g.tien(); o.gl = luc; } }
     else o.v = giaTri() - (mua ? traA : a && l !== 'no' ? muaGiua(id, '', '9') : 0);
     var dsO = [o]; if (mua) { o.kem = 1; dsO.push(t ? { o: 'gts', id: t.id, ts: id, sl: G ? sl.so() : 0 } : { o: 'mts', id: 'mua' + Date.now(), ts: id, vl: 'mua', a: traA, sl: G ? sl.so() : 0, t: noi ? ng.value === nay ? luc : ng.value + 'T12:00' : nm.value === nay ? luc : nm.value + 'T12:00', w: TOI, nt: nguon.value === 'tien' ? 'tien' : '', p: tenTs(Object.assign({ l: l }, o)) }); }
@@ -2278,31 +2313,33 @@ function hopTs(a, l, x) {
     ten && nhanO({ vang: 'Loại vàng', ccq: 'Tên quỹ', no: 'Nợ gì' }[l] || 'Tên', ten), ma && nhanO('Mã cổ phiếu', ma),
     G && h('div', { class: 'o2nua' }, [nhanO({ cp: 'Số cổ phiếu', ccq: 'Số chứng chỉ quỹ' }[l] || 'Số lượng', sl), dv ? nhanO(l === 'nte' ? 'Loại tiền' : 'Đơn vị', dv) : nhanO('Giá một ' + (l === 'cp' ? 'cổ phiếu' : 'chứng chỉ'), g)]), G && dv && nhanO(l === 'nte' ? 'Tỷ giá (đồng)' : 'Giá một đơn vị (đồng)', g), ma && trangGia,
     v && h('label', { for: 'st', txt: { tien: 'Tiền mặt đang có (đồng)', tk: 'Tổng tiền trong các tài khoản (đồng)', tkiem: 'Số tiền gửi (đồng)', nd: 'Giá trị ước tính (đồng)', no: 'Còn nợ (đồng)' }[l] || 'Giá trị (đồng)' }), v && v.khoi,
-    T && h('p', { class: 'nho', style: 'margin:7px 6px 0', txt: 'Từ lúc này app tự cộng khoản thu, trừ khoản chi. ' + (l === 'tien' ? 'Khoản chi chọn Tiền mặt trừ vào đây.' : 'Khoản từ biên lai và khoản chi chọn Tài khoản trừ vào đây.') }),
+    lechTs(a) > 0 && h('p', { class: 'nho thieu', style: 'margin:7px 6px 0', txt: 'Các khoản chi ghi trong sổ nhiều hơn số tiền đã nhập ' + vnd(lechTs(a)) + '. Bạn nhập lại số tiền thật đang có rồi bấm Lưu.' }),
+    T && h('p', { class: 'nho', style: 'margin:7px 6px 0', txt: 'Từ lúc này app tự cộng khoản thu, trừ khoản chi. ' + (l === 'tien' ? 'Khoản thu, chi, vay chọn Tiền mặt tính vào đây.' : 'Khoản từ biên lai và khoản thu, chi, vay chọn Tài khoản tính vào đây.') }),
     noi && h('div', { class: 'o2nua' }, [nhanO('Nơi gửi', noi), nhanO('Lãi suất một năm (%)', ls)]), noi && h('div', { class: 'o2nua' }, [nhanO('Ngày gửi', ng), nhanO('Kỳ hạn', kh)]), han && nhanO('Ngày đáo hạn (nếu có)', han), tomtat,
     coMua && !x.nguon && h('label', { txt: 'Tài sản này' }), coMua && !x.nguon && chonMot('cachts', 'Tài sản này', [['co', 'Đã có từ trước'], ['mua', l === 'tkiem' ? 'Mới gửi' : 'Mới mua']], cach, function (y) { cach = y; xem(); }), coMua && oMua,
     a && !T && l !== 'no' && (noi ? h('button', { class: 'nut nhe', txt: 'Tất toán hoặc gửi tiếp', on: function () { hopTatToan(a); } }) : h('div', { class: 'nutdoi' }, [h('button', { class: 'nut nhe', txt: 'Mua thêm', on: function () { hopMua(a, 'mua'); } }), h('button', { class: 'nut nhe', txt: 'Bán bớt', on: function () { hopMua(a, 'ban'); } })])),
     ls0.length > 0 && h('h2', { txt: 'Các lần mua, bán' }), ls0.length > 0 && h('div', { class: 'the' }, ls0.slice(0, 30).map(function (t) { return dongTx(t, true); })),
     a && h('button', { class: 'nut xoa', txt: l === 'no' ? 'Xóa khoản nợ này' : 'Xóa khỏi Tài sản', on: function () { hien('Xóa ' + n.ten.toLowerCase() + (tenTs(a) === n.ten ? '' : ' ' + tenTs(a)) + '?', [h('p', { txt: 'Chỉ dùng khi ghi nhầm. ' + (T || l === 'no' ? '' : 'Các lần mua, bán nhập tay của mục này cũng bị xóa, khoản chuyển tiền từ biên lai trở lại như cũ. Nếu đã bán thật thì dùng ' + (noi ? 'Tất toán' : 'Bán bớt') + '. ') + 'Các tháng đã chốt giữ nguyên.' }), h('button', { class: 'nut dodo', txt: 'Xóa', on: function () { if (ghi([{ o: 'xoats', id: a.id }])) { dongHop(); bao('Đã xóa khỏi Tài sản.'); } } }), h('button', { class: 'nut nhe', txt: 'Không xóa', on: dongHop })]); } }),
-    x.ve && h('button', { class: 'nut nhe', txt: 'Quay lại', on: function () { hopThemTs(x.nguon, x.ve); } }), h('button', { class: 'nut luudinh', txt: 'Lưu', on: luu })]);
+    x.ve && h('button', { class: 'nut nhe', txt: 'Quay lại', on: function () { hopThemTs(x.nguon, x.ve); } }), nutLuu]);
   xem();
 }
 function ngayGio(s) { return ngayVn(s) + (s.length > 10 ? ' lúc ' + s.slice(11, 16) : ''); }
 /** Mua thêm hoặc bán bớt. */
 function hopMua(a, vl) {
   var G = theoGia(a.l), ban = vl === 'ban', nay = iso(new Date()), co = giaTriTs(a), sl = G && oSoLe('sl'), v = oTien(), ng = h('input', { id: 'ng', type: 'date', max: nay }), nguon = oNguon(ban ? 'vao' : 'ra'), con = ban && !G ? oTienNho('con', 0) : null, cham = false, chamCon = false; ng.value = nay;
-  function xem() { var t = nguon.tx(); if (t) { v.dat(t.a); ng.value = t.t.slice(0, 10); } else if (G && !cham && sl.so()) v.dat(Math.round(sl.so() * giaTs(a))); v.disabled = ng.disabled = !!t; if (con && !chamCon) con.dat(Math.max(0, co - v.tien())); }
-  if (sl) sl.addEventListener('input', xem); v.addEventListener('input', function () { cham = true; xem(); }); nguon.addEventListener('change', xem); nguon.addEventListener('focus', function () { nguon.xep(v.tien()); }); if (con) con.addEventListener('input', function () { chamCon = true; });
-  hien((ban ? 'Bán ' : 'Mua thêm ') + tenTs(a), [h('p', { class: 'nho', style: 'margin:0', txt: 'Không tính vào thu chi. Đang có ' + (G ? soLe(slTs(a)) + (a.dv ? ' ' + a.dv : '') + ', khoảng ' : '') + vnd(co) + '.' }),
-    sl && nhanO(ban ? 'Số lượng bán' : 'Số lượng mua', sl), h('label', { for: 'st', txt: ban ? 'Số tiền nhận được (đồng)' : 'Số tiền đã trả (đồng)' }), v.khoi, h('div', { class: 'o2nua' }, [nhanO(ban ? 'Ngày bán' : 'Ngày mua', ng), nhanO(ban ? 'Tiền về' : 'Tiền lấy từ', nguon)]), con && nhanO('Giá trị còn lại sau khi bán (đồng)', con),
-    h('p', { class: 'nho', style: 'margin:7px 6px 0', txt: 'Nếu khoản chuyển tiền đã có trong sổ thì chọn đúng khoản đó.' }),
-    h('button', { class: 'nut luudinh', txt: 'Lưu', on: function () {
+  function xem() { if (G && !cham && sl.so()) v.dat(Math.round(sl.so() * giaTs(a))); if (con && !chamCon) con.dat(Math.max(0, co - v.tien())); nguon.xem(v.tien(), ng.value); nutLuu.disabled = nguon.thieu; }
+  if (sl) sl.addEventListener('input', xem); v.addEventListener('input', function () { cham = true; xem(); }); nguon.doi = xem; ng.addEventListener('change', xem); if (con) con.addEventListener('input', function () { chamCon = true; });
+  var nutLuu = h('button', { class: 'nut luudinh', txt: 'Lưu', on: function () {
+      if (nguon.thieu) return;
       if (G && !sl.so()) { bao('Bạn nhập số lượng nhé.'); sl.focus(); return; } if (G && ban && sl.so() > slTs(a) + 1e-9) { bao('Số lượng bán nhiều hơn số đang có.'); return; }
       if (!v.tien()) { bao(v.loi() || 'Bạn nhập số tiền trước nhé.'); v.focus(); return; } if (!ng.value || ng.value > nay) { bao('Bạn chọn lại ngày nhé.'); return; }
       var t = nguon.tx(), ds = [t ? { o: 'gts', id: t.id, ts: a.id, sl: G ? sl.so() : 0 } : { o: 'mts', id: 'mua' + Date.now(), ts: a.id, vl: vl, a: v.tien(), sl: G ? sl.so() : 0, t: ng.value === nay ? bayGio() : ng.value + 'T12:00', w: TOI, nt: nguon.value === 'tien' ? 'tien' : '', p: tenTs(a) }];
       if (con) ds.push({ o: 'ts', id: a.id, v: con.tien() - muaGiua(a.id, '', '9') + v.tien(), kem: 1 });
       if (ghi(ds)) { dongHop(); bao((ban ? 'Đã ghi bán ' : 'Đã ghi mua ') + tenTs(a) + '.'); }
-    } })]);
+    } });
+  hien((ban ? 'Bán ' : 'Mua thêm ') + tenTs(a), [h('p', { class: 'nho', style: 'margin:0', txt: 'Không tính vào thu chi. Đang có ' + (G ? soLe(slTs(a)) + (a.dv ? ' ' + a.dv : '') + ', khoảng ' : '') + vnd(co) + '.' }),
+    sl && nhanO(ban ? 'Số lượng bán' : 'Số lượng mua', sl), h('label', { for: 'st', txt: ban ? 'Số tiền nhận được (đồng)' : 'Số tiền đã trả (đồng)' }), v.khoi, nhanO(ban ? 'Ngày bán' : 'Ngày mua', ng), h('label', { txt: ban ? 'Tiền về' : 'Tiền lấy từ' }), nguon, con && nhanO('Giá trị còn lại sau khi bán (đồng)', con),
+    nutLuu]);
   xem();
 }
 /** Sổ tiết kiệm đến hạn: rút về, hoặc gửi tiếp kỳ mới. */
@@ -2359,7 +2396,7 @@ function manChot() {
     var dat = [], v = {}, sai = '';
     Object.keys(o).forEach(function (id) {
       var y = o[id], x = y.e.tien(), a = y.a; if (y.e.loi()) sai = y.e.loi(); if (y.G && !x) sai = 'Bạn nhập giá ' + tenTs(a) + ' nhé.';
-      if (x !== y.v0) dat.push(y.G ? { id: id, g: x } : { id: id, v: laTien(a.l) ? x - tienGiua(a, a.t0 || '', '9') : a.l === 'no' ? x : x - muaGiua(id, '', '9') });
+      if (x !== y.v0 || lechTs(a)) dat.push(y.G ? { id: id, g: x } : { id: id, v: laTien(a.l) ? x - tienGiua(a, a.t0 || '', '9') : a.l === 'no' ? x : x - muaGiua(id, '', '9') });
       v[id] = [y.G ? Math.round(slTs(a) * x) : x, a.l];
     });
     if (sai) { bao(sai); return; }
@@ -2749,12 +2786,12 @@ function oTien(v, gon) {
   return a;
 }
 /** Khối chọn ngày: Hôm nay, Hôm qua hoặc ngày bất kỳ. lay() trả về "2026-12-24T09:00", hoặc '' nếu chưa hợp lệ. */
-function oNgay(luc) {
-  var n = new Date(), nay = iso(n);
+function oNgay(luc, nhanD, nhanG) {
+  var n = new Date(), nay = iso(n); if (luc && luc.slice(0, 10) > nay) nay = luc.slice(0, 10); // khoản đã ghi cho ngày tới thì giữ được ngày đó
   var d = h('input', { id: 'ng', type: 'date', max: nay }), g = h('input', { id: 'gio', type: 'time' });
   d.value = luc ? luc.slice(0, 10) : nay; g.value = luc ? luc.slice(11, 16) : hai(n.getHours()) + ':' + hai(n.getMinutes());
   d.oninput = d.onchange = g.oninput = function () { if (e.doi) e.doi(); };
-  var e = h('div', { class: 'chonngay' }, [h('div', {}, [h('label', { for: 'ng', txt: 'Ngày chi' }), d]), h('div', {}, [h('label', { for: 'gio', txt: 'Giờ' }), g])]);
+  var e = h('div', { class: 'chonngay' }, [h('div', {}, [h('label', { for: 'ng', txt: nhanD || 'Ngày chi' }), d]), h('div', {}, [h('label', { for: 'gio', txt: nhanG || 'Giờ' }), g])]);
   e.lay = function () { return d.value && d.value <= nay ? d.value + 'T' + (g.value || '12:00').slice(0, 5) : ''; };
   return e;
 }
@@ -2791,10 +2828,10 @@ function moNhanh(q, t, nhap) {
     ng, tra, !(t && t.k) && dk, h('label', { for: 'gc', txt: 'Ghi chú' }), gc, h('label', {}, ['Nhóm chi tiêu', tg.nhan]), luoi, dip, nut, t && t.k && nutDk(t), t && nutXoa(t)]);
   if (!t && !nhap) nhapVao(tn || a);
 }
-/** Hàng chọn Ai chi và Trả bằng, nằm chung một dòng dưới ngày chi. e.nt() là 'tk' hoặc 'tien'. */
-function hangTra(ai, v) {
+/** Hàng chọn người và Tài khoản, Tiền mặt, nằm chung một dòng dưới ngày. e.nt() là 'tk' hoặc 'tien'. */
+function hangTra(ai, v, nhan) {
   delete truotCu.tra;
-  var e = h('div', { class: 'ai cua', 'data-truot': 'tra', role: 'group', 'aria-label': 'Trả bằng' }, [['tk', 'Tài khoản'], ['tien', 'Tiền mặt']].map(function (x) {
+  var e = h('div', { class: 'ai cua', 'data-truot': 'tra', role: 'group', 'aria-label': nhan || 'Trả bằng' }, [['tk', 'Tài khoản'], ['tien', 'Tiền mặt']].map(function (x) {
     return h('button', { type: 'button', 'aria-pressed': String(v === x[0]), txt: x[1], on: function (ev) { v = x[0]; e.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === ev.currentTarget)); }); conTruot(e); } });
   })), hang = h('div', { class: 'haitra' }, [ai, e]);
   hang.nt = function () { return v; };
@@ -2802,15 +2839,22 @@ function hangTra(ai, v) {
 }
 /** Rút tiền mặt: chuyển từ Tài khoản sang Tiền mặt trong tab Tài sản, không tính vào chi. */
 function moRut(t) {
-  var g = t || {}, a = oTien(g.a), ng = oNgay(g.t), ai = chonCua(t ? cua(t) : TOI), gc = h('input', { id: 'gc', maxlength: 200, placeholder: 'Không bắt buộc' }); gc.value = g.n || '';
-  ng.querySelector('label').textContent = 'Ngày rút'; ai.setAttribute('aria-label', 'Ai rút');
+  var g = t || {}, a = oTien(g.a), ng = oNgay(g.t, 'Ngày rút'), ai = chonCua(t ? cua(t) : TOI), gc = h('input', { id: 'gc', maxlength: 200, placeholder: 'Không bắt buộc' }); gc.value = g.n || '';
+  ai.setAttribute('aria-label', 'Ai rút');
   var nut = h('button', { class: 'nut luudinh', txt: 'Lưu', on: function () {
     if (!a.tien()) { bao(a.loi() || 'Bạn nhập số tiền trước nhé.'); a.focus(); return; }
     if (!ng.lay()) { bao('Bạn chọn lại ngày nhé, không chọn ngày ở tương lai.'); return; }
     if (ghi([{ o: 'rut', id: t ? t.id : 'rut' + Date.now(), w: ai.lay(), a: a.tien(), t: ng.lay(), n: gc.value.trim() }])) { dongHop(); bao('Đã chuyển ' + vnd(a.tien()) + ' từ tài khoản sang tiền mặt.'); }
   } }), nhac = nhacTrung(a.tien, ng.lay, nut, t);
-  a.addEventListener('input', nhac.xem); ng.doi = nhac.xem; nhac.xem();
-  hien(t ? 'Sửa khoản rút tiền' : 'Rút tiền mặt', [h('p', { class: 'nho', style: 'margin:0', txt: 'Chuyển từ Tài khoản sang Tiền mặt, không tính vào chi.' }), h('label', { for: 'st', txt: 'Số tiền rút (đồng)' }), a.khoi, nhac, ng, h('label', { txt: 'Ai rút' }), ai, h('label', { for: 'gc', txt: 'Ghi chú' }), gc, nut, t && nutXoa(t)]);
+  var du = h('p', { class: 'nho so', role: 'status', style: 'margin:8px 6px 0' });
+  function xem() {
+    nhac.xem(); var hai = S.ts.filter(function (y) { return laTien(y.l); }).length > 1, luc = ng.lay(), tk = S.ts.filter(function (y) { return y.l === 'tk'; })[0];
+    var d = hai && luc ? duTien('tk', a.tien(), luc, t && t.t >= (tk && tk.t0 || '') ? t.a : 0) : null, thieu = !!(d && !d.truoc && a.tien() && d.con < 0);
+    du.textContent = !d || d.truoc ? '' : thieu ? 'Tài khoản chỉ có ' + vnd(d.co) + ', thiếu ' + vnd(-d.con) + '.' : 'Tài khoản đang có ' + vnd(d.co) + (a.tien() ? ', sau khi rút còn ' + vnd(d.con) : '') + '.';
+    du.hidden = !du.textContent; du.classList.toggle('thieu', thieu); nut.disabled = thieu;
+  }
+  a.addEventListener('input', xem); ng.doi = xem; xem();
+  hien(t ? 'Sửa khoản rút tiền' : 'Rút tiền mặt', [h('p', { class: 'nho', style: 'margin:0', txt: 'Chuyển từ Tài khoản sang Tiền mặt, không tính vào chi.' }), h('label', { for: 'st', txt: 'Số tiền rút (đồng)' }), a.khoi, du, nhac, ng, h('label', { txt: 'Ai rút' }), ai, h('label', { for: 'gc', txt: 'Ghi chú' }), gc, nut, t && nutXoa(t)]);
   if (!t) nhapVao(a);
 }
 function laTay(t) { return t.s === 'Tiền mặt' || t.s === 'Tiền tài khoản'; }
