@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="ea2f88fc8316">
+<meta name="ban" content="7bad3b651772">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -25,7 +25,7 @@
 --chu:#10141c;--phu:#566072;--ke:rgba(30,50,90,.09);--nhan:#0f62f0;--nen2:#0f62f0;--trennhan:#fff;--nhat:rgba(15,98,240,.11);--cot:#9dc0fb;--chon:#ff6900;--mo:#a9b6ca;--ray:rgba(40,60,100,.09);--loi:#c92a1e;--loinen:#d63327;--khe:#f8fafd;--thu:#14a06a;--thuchu:#0b7a4e;--chi:#0f62f0;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--nen:#090c13;--v1:#4a2a16;--v2:#132f5e;--v3:#0f3b36;--v4:#2d2452;
 --the:rgba(255,255,255,.085);--dac:#2c3547;--kinh:rgba(30,36,49,.9);--vien:rgba(255,255,255,.14);--bong:0 10px 30px rgba(0,0,0,.25);--bongcao:0 14px 40px rgba(0,0,0,.5);
---chu:#f1f4fa;--phu:#a5b0c3;--ke:rgba(255,255,255,.09);--nhan:#7fb0ff;--nhat:rgba(110,165,255,.18);--cot:#4a76bd;--chon:#ff8433;--mo:#5c6981;--ray:rgba(255,255,255,.09);--loi:#ff9a90;--khe:#181c26;--thu:#25a873;--thuchu:#5fd6a5;--chi:#4f8cff;color-scheme:dark}}
+--chu:#f1f4fa;--phu:#a5b0c3;--ke:rgba(255,255,255,.09);--nhan:#7fb0ff;--nhat:rgba(110,165,255,.18);--cot:#37568b;--chon:#ff8433;--mo:#5c6981;--ray:rgba(255,255,255,.09);--loi:#ff9a90;--khe:#181c26;--thu:#25a873;--thuchu:#5fd6a5;--chi:#4f8cff;color-scheme:dark}}
 *{box-sizing:border-box}
 html{overflow-x:clip}
 body{margin:0;background:var(--nen);color:var(--chu);font:400 15px/1.4 "MiSans Latin","MiSans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100vh}
@@ -54,7 +54,7 @@ h1{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0
 h2{font-size:16px;font-weight:600;margin:20px 6px 8px}
 .dautrang{display:flex;align-items:center;justify-content:space-between}
 .dautrang h1{min-width:0}
-.hinhts{display:block;width:100%;font-size:12px}.onho{height:46px!important;font-size:16px!important}.phai{text-align:right}.ochot{flex:none;width:142px;text-align:right}.ochot input{padding:0 11px}.ochot .nho{margin-top:3px}.ochot .nho:empty{display:none}
+.hinhts{display:block;width:100%;font-size:12px;overflow:visible}.hinhts text{fill:var(--phu)}.hinhts .dam{fill:var(--chu);font-weight:600}.hinhts [role=button]{cursor:pointer;outline-offset:-2px}.doan{display:flex;gap:2px;height:20px;margin:14px 13px 8px}.doan i{flex-shrink:1;flex-basis:0;min-width:4px;border-radius:2px;transform-origin:left}.doan i:first-child{border-radius:8px 2px 2px 8px}.doan i:last-child{border-radius:2px 8px 8px 2px}.doan i:only-child{border-radius:8px}.ovuong{flex:none;width:12px;height:12px;border-radius:4px}.onho{height:46px!important;font-size:16px!important}.phai{text-align:right}.ochot{flex:none;width:142px;text-align:right}.ochot input{padding:0 11px}.ochot .nho{margin-top:3px}.ochot .nho:empty{display:none}
 .khoa main,.khoa nav,.khoa #hop,.khoa #bao,.khoa #tt,.khoa #tac,.khoa #tren{visibility:hidden!important}#khoaapp{position:fixed;inset:0;z-index:99;overflow:auto;background:var(--nen)}
 /* đang lấy số mới: vòng xoay nhỏ cạnh tên kỳ, đặt tuyệt đối nên hiện hay ẩn cũng không xô chữ */
 #chonky{position:relative}.vong.dangmoi{position:absolute;left:calc(100% + 5px);top:calc(50% - 8px);width:16px;height:16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;background:conic-gradient(var(--nhan) 28%,var(--ray) 0);-webkit-mask:radial-gradient(circle,transparent 5.5px,#000 6px);mask:radial-gradient(circle,transparent 5.5px,#000 6px)}.danglay .vong.dangmoi{opacity:1;visibility:visible}
@@ -68,12 +68,12 @@ h2{font-size:16px;font-weight:600;margin:20px 6px 8px}
 body[data-tab=tong] .tong{padding-top:12px;padding-bottom:13px}body[data-tab=tong] .tong .hai{margin-top:9px}body[data-tab=tong] .hai>div{padding:7px 12px}body[data-tab=tong] .tong .dubao{margin:3px 0 -5px!important;min-height:32px}
 .dongnhac{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;margin-top:9px;padding:0 13px;border-radius:22px;background:var(--the);box-shadow:inset 0 0 0 1px var(--vien),var(--bong);font-size:13.5px;text-align:left}.dongnhac em{flex:none;min-width:22px;padding:0 6px;height:22px;border-radius:11px;background:#d93025;color:#fff;font-style:normal;font-weight:600;font-size:12.5px;line-height:22px;text-align:center}.dongnhac b{flex:none}.dongnhac span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--phu)}.dongnhac .mui{flex:none}
 .luoitom{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
-.otom{display:flex;flex-direction:column;min-width:0;height:118px;padding:10px 13px;border-radius:21px;background:var(--the);box-shadow:inset 0 0 0 1px var(--vien),var(--bong);text-align:left;transition:scale .5s var(--loxo)}.otom:active,.dongnhac:active{scale:.965}.otom.thap{height:auto;min-height:56px;padding:9px 13px}.otom.dai{grid-column:1/-1}
+.otom{display:flex;flex-direction:column;min-width:0;height:118px;padding:10px 13px;border-radius:21px;background:var(--the);box-shadow:inset 0 0 0 1px var(--vien),var(--bong);text-align:left;transition:scale .5s var(--loxo)}.otom:active,.dongnhac:active{scale:.965}.luoitom .otom:has(.truchn),.luoitom:has(.truchn) .otom:not(.thap){height:134px}.truchn{display:flex;height:13px;margin-top:3px;font-size:10px;line-height:13px;color:var(--phu)}.truchn span{flex:1;text-align:center;min-width:0;white-space:nowrap}.otom.thap{height:auto;min-height:56px;padding:9px 13px}.otom.dai{grid-column:1/-1}
 .tde{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden}.tde span{overflow:hidden;text-overflow:ellipsis}.tde .mui{width:15px;height:15px;flex:none}
 .chuo{display:block;margin-top:auto;font-size:12.5px;line-height:1.4;color:var(--phu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chuo b{color:var(--chu)}.thap .chuo{padding-top:3px}.thap .muc{margin-top:6px}
 .tenso{display:flex;gap:5px}.tenso span{overflow:hidden;text-overflow:ellipsis}.tenso b{flex:none}
 .vongnho{display:flex;align-items:center;gap:11px;margin-top:4px}.vongnho i{flex:none;width:52px;height:52px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px)}.vongnho>span>span{display:block;font-size:12px;line-height:1.5;white-space:nowrap}
-.cotnho{display:flex;align-items:flex-end;gap:2px;height:42px;margin-top:7px}.cotnho>i{flex:1;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--chi) 45%,transparent);transform-origin:bottom}.cotnho.kep{gap:6%}.cotnho.kep:has(>:nth-child(7)){gap:3px}.cotnho.kep>span{flex:1;max-width:34px;height:100%;display:flex;gap:1px;align-items:flex-end}.cotnho.kep i{flex:1;border-radius:2px 2px 0 0;transform-origin:bottom}
+.cotnho{display:flex;align-items:flex-end;gap:2px;height:46px;margin-top:7px;position:relative}.cotnho>i.nay{background:var(--chon)}.duongnho{display:block;margin-top:7px}.duongnho svg{display:block;width:100%;height:46px;overflow:visible}.cotnho>i{flex:1;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--chi) 45%,transparent);transform-origin:bottom}.cotnho.kep{gap:0;border-bottom:1px solid var(--ke)}.cotnho.kep>span{flex:1;justify-content:center;height:100%;display:flex;gap:1px;align-items:flex-end}.cotnho.kep i{width:min(11px,38%);border-radius:2.5px 2.5px 0 0;transform-origin:bottom}
 .nguoinho{display:block;margin-top:4px;font-size:13px;line-height:1.7}.nguoinho>span{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
 .phuct{margin:-2px 6px 10px}
 .lui{display:flex;gap:8px;padding-top:8px}
@@ -100,19 +100,22 @@ body[data-tab=tong] .tong{padding-top:12px;padding-bottom:13px}body[data-tab=ton
 .hai{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.hai>div{background:color-mix(in srgb,var(--dac) 62%,transparent);border-radius:16px;padding:9px 12px;min-width:0}.hai b{display:block;font-size:clamp(15px,5vw,19px);letter-spacing:-.02em;margin-top:1px}
 .hai.vayt{margin:0}.hai.vayt>div{background:var(--the);box-shadow:inset 0 0 0 1px var(--vien),var(--bong)}
 .lot{padding:13px 15px}.dongso{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}.dongso span{color:var(--phu)}.dongso b{text-align:right}
-.chugiai{display:flex;gap:16px;font-size:12.5px;color:var(--phu)}.chugiai span:last-child{margin-left:auto}
-.bd{display:flex;align-items:flex-end;height:150px;gap:3px;border-bottom:1px solid var(--ke);margin-top:16px}.bd button{flex:1;height:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;position:relative;min-width:0}
-.bd i{display:block;width:9px;border-radius:4px 4px 0 0;transform-origin:bottom}.bd em{position:absolute;left:50%;transform:translate(-50%,-4px);font-style:normal;font-weight:600;font-size:10.5px;color:var(--loi);white-space:nowrap}
-.trucbd{display:flex;gap:3px;margin-top:5px;font-size:11.5px;color:var(--phu)}.trucbd span{flex:1;text-align:center;min-width:0}.trucbd .hon{font-weight:700}
-.lot .cot{height:84px;margin-top:8px}.doiloai{margin:0 0 10px}.cuon>.doiloai+label{margin-top:4px}.luoi.doi4{grid-template-columns:1fr 1fr}
+.chugiai{display:flex;gap:16px;font-size:12.5px;color:var(--phu)}.chugiai .dv{margin-left:auto}.chugiai .net{display:inline-block;width:16px;border-top:2.5px dashed var(--mo);vertical-align:4px;margin-right:6px}
+.bd{display:flex;align-items:flex-end;height:168px;border-bottom:1px solid var(--ke);margin-top:8px}.bd button{flex:1;height:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;position:relative;min-width:0;padding:0}
+.bd i{display:block;width:min(23px,42%);border-radius:5px 5px 0 0;transform-origin:bottom}.bd em{position:absolute;transform:translate(-50%,-5px);font-style:normal;font-weight:600;font-size:11px;color:var(--chu);white-space:nowrap}.bd em.thu{left:calc(50% - 13px)}.bd em.ch{left:calc(50% + 13px)}
+.trucbd{display:flex;margin-top:6px;font-size:12px;color:var(--phu)}.trucbd span{flex:1;text-align:center;min-width:0;white-space:nowrap}.trucbd .nay{color:var(--chu);font-weight:600}.trucbd.du{margin-top:7px;padding-top:7px;border-top:1px solid var(--ke);font-weight:700}.namm .bd{height:150px}.namm .bd i{width:min(10px,40%);border-radius:3px 3px 0 0}.namm .trucbd{font-size:11px}.namm .trucbd.du{font-size:10px;letter-spacing:-.02em}
+.lot .cot{height:140px}.chugiai>span{white-space:nowrap}@media(max-width:359px){.chugiai{gap:9px;font-size:11.5px}.bd em{font-size:9.5px}.bd em.thu{left:calc(50% - 11px)}.bd em.ch{left:calc(50% + 11px)}.namm .trucbd.du{font-size:8.5px}}.doiloai{margin:0 0 10px}.cuon>.doiloai+label{margin-top:4px}.luoi.doi4{grid-template-columns:1fr 1fr}
 .o2nua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.o2nua>div{min-width:0}.o2nua .ai{min-height:44px}.nutdoi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nutdoi .nut,.nutdoi .nut.nhe{margin-top:12px}
 #bao .bc{display:flex;align-items:center;justify-content:space-between;gap:14px}#bao button{color:#8fbaff;font-weight:600;min-height:44px;margin:-12px -8px;padding:0 10px;flex:none}
 .ss{color:var(--phu);font-size:13px;margin-top:3px;min-height:18px}
-.cot{display:flex;align-items:flex-end;height:112px;margin-top:18px}
-.cot button{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 1px;min-width:0}
-.cot i{display:block;width:100%;max-width:22px;background:var(--cot);border-radius:4px 4px 0 0}
-.cot [aria-pressed=true] i{background:var(--chon)}
-.truc{display:flex;color:var(--phu);font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--ke)}
+.cot{display:flex;align-items:flex-end;height:112px;margin-top:24px;position:relative}.cot.luoit{margin-left:31px}.luoit+.truc{margin-left:31px}
+.cot>u,.cot>s,.cotnho>s{position:absolute;left:0;right:0;pointer-events:none;text-decoration:none;border-top:1px solid var(--ke)}.cot>u{font-size:10.5px;color:var(--phu)}.cot>u span{position:absolute;right:calc(100% + 5px);top:-7px;line-height:13px;white-space:nowrap}.cot>s,.cotnho>s{border-top:1.4px dashed var(--chu)}
+.cot em{position:absolute;left:50%;transform:translate(-50%,-4px);font-style:normal;font-weight:600;font-size:11px;color:var(--chu);white-space:nowrap;z-index:1;-webkit-text-stroke:3px var(--khe);paint-order:stroke fill}.cot em.tr{left:0;transform:translate(0,-4px)}.cot em.ph{left:auto;right:0;transform:translate(0,-4px)}
+.cot button{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 1px;min-width:0}
+.cot i{display:block;width:100%;max-width:33px;background:var(--cot);border-radius:4px 4px 0 0}
+.cot .cn i{background:var(--chi)}
+.cot button[aria-pressed=true] i{background:var(--chon)}
+.cot+.truc{margin-top:0}.truc{display:flex;color:var(--phu);font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--ke)}
 .truc span{flex:1;min-width:0;white-space:nowrap;display:flex;justify-content:center}
 .bao{display:flex;width:100%;align-items:center;gap:11px;padding:8px 13px 8px 10px;margin-top:9px;min-height:54px}
 .bao .gi b{font-size:15px}
@@ -1157,20 +1160,39 @@ function cungKy(a) {
 }
 /** Từng tháng trong năm, đặt cạnh cùng tháng năm trước. */
 function tungThang(a) {
-  var y = a.getFullYear(), d0 = ngayDau().slice(0, 7), nay = new Date(), ra = [h('h2', { txt: 'Chi từng tháng so với ' + (y - 1) })], ds = [];
+  var y = a.getFullYear(), d0 = ngayDau().slice(0, 7), nay = new Date(), ra = [], ds = [], cu12 = [];
   for (var m = 0; m < 12; m++) {
-    var k = thang(y, m); if (k[0] > nay) break; if (iso(k[0]).slice(0, 7) < d0) continue;
+    var k = thang(y, m), t9 = thang(y - 1, m); if (iso(t9[0]).slice(0, 7) >= d0) cu12.push([m, tongChi(trong(t9[0], t9[1]))]); if (k[0] > nay) continue; if (iso(k[0]).slice(0, 7) < d0) continue;
     var t = thang(y - 1, m), co = iso(t[0]).slice(0, 7) >= d0, dang = nay < k[1];
     var het = t[1]; if (dang) { var e = cong(t[0], nay.getDate()); if (e < het) het = e; }
     ds.push({ m: m, v: tongChi(trong(k[0], k[1])), cu: co ? tongChi(trong(t[0], het)) : null, dang: dang });
   }
-  if (ds.length) ra.push(h('div', { class: 'the' }, ds.reverse().map(function (r) {
+  if (ds.length > 1) ra.push(duongChi(y, ds, cu12));
+  if (ds.length) ra.push(h('h2', { txt: cu12.length ? 'So với ' + (y - 1) : 'Từng tháng' }), h('div', { class: 'the' }, ds.reverse().map(function (r) {
     return h('button', { class: 'dong', on: function () { ky = 'thang'; moc = new Date(y, r.m, 1); chon = ''; toiTong(); } }, [
       h('span', { class: 'gi' }, [h('b', { txt: 'Tháng ' + (r.m + 1) }), h('small', { txt: r.cu == null ? 'Chưa có số liệu ' + (y - 1) : (r.dang ? 'Cùng kỳ ' : 'Năm ') + (y - 1) + ': ' + vnd(r.cu) })]),
       h('span', { style: 'text-align:right' }, [h('div', { class: 'tien so', txt: vnd(r.v) }), h('div', { class: 'nho', txt: r.cu == null ? '' : chenh(r.v, r.cu) })])]);
   })));
   if (!ds.some(function (r) { return r.cu != null; })) ra.push(h('div', { style: 'height:10px' }), goiYNhap('Cần biên lai của năm ' + (y - 1) + ' để so sánh từng tháng.'));
   return ra;
+}
+
+/** Đường chi từng tháng của năm y và năm trước. ds: các tháng năm nay, cu: [[tháng, số tiền]] của năm trước. */
+function duongChi(y, ds, cu) {
+  var lon = ds.reduce(function (x, r) { return r.v > x.v ? r : x; }), truc = vachTruc(Math.max.apply(null, ds.map(function (r) { return r.v; }).concat(cu.map(function (c) { return c[1]; }), 1))), tren = truc[truc.length - 1], B = 146, e = svg('svg', { viewBox: '0 0 332 168', class: 'hinhts', 'aria-label': 'Chi từng tháng năm ' + y }), cuoi = ds[ds.length - 1];
+  function X(m) { return 36 + m * 25.8; } function Y(v) { return +(B - v / tren * 122).toFixed(1); }
+  e.append(nenMo()); truc.forEach(function (v) { e.append(svg('path', { d: 'M24 ' + Y(v) + 'H332', style: 'stroke:var(--ke)' })); chuSvg(e, 19, Y(v) + 4, (v / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 2 }), 'end', '', 'font-size:10.5px'); });
+  var p = ds.map(function (r) { return [X(r.m), Y(r.v)]; }), q = cu.map(function (c) { return [X(c[0]), Y(c[1])]; });
+  e.append(svg('path', { d: duongCong(p) + 'L' + p[p.length - 1][0] + ' ' + B + 'L' + p[0][0] + ' ' + B + 'Z', style: 'fill:url(#nenmo)' }));
+  if (q.length) e.append(svg('path', { d: duongCong(q), style: 'fill:none;stroke:var(--mo);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round' }));
+  e.append(svg('path', { d: duongCong(p), style: 'fill:none;stroke:var(--chi);stroke-width:2.6;stroke-linecap:round' }), svg('path', { d: 'M24 ' + B + 'H332', style: 'stroke:var(--ke)' }));
+  [lon, cuoi].forEach(function (r) { e.append(svg('circle', { cx: X(r.m), cy: Y(r.v), r: 5, style: 'fill:var(--chi);stroke:var(--khe);stroke-width:2.5' })); });
+  chuSvg(e, X(lon.m), Y(lon.v) - 11, soTr(lon.v), 'middle', 'dam');
+  for (var i = 0; i < 12; i++) chuSvg(e, X(i), 164, i + 1, 'middle', cuoi.dang && i === cuoi.m ? 'dam' : '', 'font-size:11px');
+  ds.forEach(function (r) { var o = svg('rect', { x: X(r.m) - 12.9, y: 0, width: 25.8, height: 168, fill: 'transparent', role: 'button', tabindex: 0, 'aria-label': 'Tháng ' + (r.m + 1) + ': ' + vnd(r.v) }); function di() { ky = 'thang'; moc = new Date(y, r.m, 1); chon = ''; toiTong(); } o.addEventListener('click', di); o.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); di(); } }); e.append(o); });
+  var cl = lon.cu != null && !lon.dang ? lon.v - lon.cu : 0;
+  return h('div', { class: 'the lot' }, [h('div', { class: 'chugiai', style: 'margin-bottom:8px' }, [h('span', {}, [h('span', { class: 'cham', style: 'background:var(--chi)' }), String(y)]), q.length ? h('span', {}, [h('span', { class: 'net' }), String(y - 1)]) : null, h('span', { class: 'dv', txt: 'triệu đồng' })].filter(Boolean)), e,
+    h('p', { class: 'gc', style: 'margin-top:8px' }, ['Cao nhất là ', h('b', { txt: 'tháng ' + (lon.m + 1) }), cl ? ', ' + (cl > 0 ? 'hơn' : 'ít hơn') + ' cùng tháng năm trước ' + gon(Math.round(Math.abs(cl) / 1e5) * 1e5 || Math.abs(cl)) + '.' : '.', cuoi.dang ? ' Tháng ' + (cuoi.m + 1) + ' mới tính đến hôm nay.' : ''])]);
 }
 
 /* ---- các màn hình ---- */
@@ -1182,6 +1204,19 @@ function mauNhom(id) {
 }
 function oIcon(id, bieu) { return h('span', { class: 'ic', 'aria-hidden': 'true', style: '--m:' + mauNhom(id), txt: bieu }); }
 function svg(the, tt) { var e = document.createElementNS('http://www.w3.org/2000/svg', the); Object.keys(tt).forEach(function (k) { e.setAttribute(k, tt[k]); }); return e; }
+/** Số gọn trên biểu đồ: 840k, 1,5tr, 2 tỷ. */
+function ganK(n) { return n >= 1e9 ? (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tỷ' : n >= 999500 ? (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + 'tr' : Math.round(n / 1000) + 'k'; }
+/** Số theo triệu đồng, số lớn thì bỏ phần lẻ cho vừa chỗ. */
+function soTr(n) { return (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: Math.abs(n) >= 99.95e6 ? 0 : 1 }); }
+/** Các vạch chia đều cho trục đứng, nhiều nhất 4 vạch, vạch cuối không thấp hơn số lớn nhất. */
+function vachTruc(max) { var m = Math.pow(10, Math.floor(Math.log10(max || 1))), b = [.1, .2, .25, .5, 1, 2, 2.5].map(function (x) { return x * m; }).filter(function (x) { return max / x <= 4; })[0] || 2.5 * m, ra = []; for (var v = b; ra.length < 1 || ra[ra.length - 1] < max; v += b) ra.push(v); return ra; }
+/** Đường cong qua các điểm, không vượt quá điểm cao nhất hay thấp nhất. */
+function duongCong(p) { return p.map(function (q, i) { var o = p[i - 1]; if (!i) return 'M' + q.join(' '); var m = (o[0] + q[0]) / 2; return 'C' + m + ' ' + o[1] + ' ' + m + ' ' + q[1] + ' ' + q.join(' '); }).join(''); }
+function chuSvg(e, x, y, s, neo, lop, co) { var t = svg('text', { x: x, y: y, 'text-anchor': neo || 'middle' }); if (lop) t.setAttribute('class', lop); if (co) t.setAttribute('style', co); t.textContent = s; e.append(t); return t; }
+/** Nền mờ dần dưới đường. */
+function nenMo() { var g = svg('linearGradient', { id: 'nenmo', x1: 0, y1: 0, x2: 0, y2: 1 }), f = svg('defs', {}); g.append(svg('stop', { offset: 0, style: 'stop-color:var(--chi);stop-opacity:.32' }), svg('stop', { offset: 1, style: 'stop-color:var(--chi);stop-opacity:0' })); f.append(g); return f; }
+/** Cột bo góc trên. */
+function cotBo(x, y, w, cao, mau, r, mo1) { r = Math.min(r, cao); return svg('path', { d: 'M' + x + ' ' + (y + cao) + 'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + cao) + 'Z', style: 'fill:' + mau + (mo1 ? ';opacity:' + mo1 : '') }); }
 /** Biểu đồ tròn. ids đã xếp giảm dần; phần quá nhỏ gộp thành "Còn lại". Chạm một phần để xem số ở giữa. */
 function banhTron(theo, ids, tong) {
   var phan = [], du = [];
@@ -1259,6 +1294,14 @@ function menuKy(nut, on, ds, dang) {
 function ngan1(n) { return Math.abs(n) >= 1e6 ? gon(Math.round(Math.abs(n) / 1e5) * 1e5) : vnd(Math.abs(n)); }
 /** Ô tóm tắt: tiêu đề, hình nhỏ ở giữa, một dòng chữ. */
 function oTom(ten, giua, duoi, on, lop) { return h('button', { class: 'otom' + (lop ? ' ' + lop : ''), on: on }, [h('span', { class: 'tde' }, [h('span', { txt: ten }), hinh('phai')]), giua, h('span', { class: 'chuo' }, duoi)]); }
+function trucNho(ds) { return h('span', { class: 'truchn', 'aria-hidden': 'true' }, ds.map(function (x) { return h('span', { txt: x }); })); }
+/** Đường chi từng tháng thu nhỏ cho ô ở Tổng quan. */
+function duongNho(cot, nay) {
+  var max = Math.max.apply(null, cot.map(function (c) { return c.v; })) || 1, p = [], e = svg('svg', { viewBox: '0 0 150 46', preserveAspectRatio: 'none', 'aria-hidden': 'true' }), co = false;
+  cot.forEach(function (c, i) { if (c.v) co = true; if (co && c.a <= nay) p.push([+(6.25 + i * 12.5).toFixed(2), +(45 - c.v / max * 41).toFixed(1)]); });
+  var cuoi = p[p.length - 1]; e.append(nenMo(), svg('path', { d: duongCong(p) + 'L' + cuoi[0] + ' 46L' + p[0][0] + ' 46Z', style: 'fill:url(#nenmo)' }), svg('path', { d: duongCong(p), 'vector-effect': 'non-scaling-stroke', style: 'fill:none;stroke:var(--chi);stroke-width:2.2;stroke-linecap:round' }), svg('path', { d: 'M' + cuoi.join(' ') + 'h.01', 'vector-effect': 'non-scaling-stroke', style: 'stroke:var(--chi);stroke-width:7;stroke-linecap:round' }), svg('path', { d: 'M0 46H150', 'vector-effect': 'non-scaling-stroke', style: 'stroke:var(--ke)' }));
+  return h('span', { class: 'duongnho' }, [e, trucNho(cot.map(function (c, i) { return i % 3 && i !== 11 ? '' : i + 1; }))]);
+}
 /** Mọi lời nhắc gom vào một dòng. Có một lời nhắc thì bấm là mở luôn. */
 function dongNhac(ds) {
   if (!ds.length) return null;
@@ -1282,15 +1325,20 @@ function manTong(phan) {
   var dauTrang = h('div', { class: 'dautrang' }, [h('h1', {}, h('button', { id: 'chonky', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': tenKy(a, b) + '. Bấm để đổi sang ngày, tuần, tháng hoặc năm', on: function () { menuKy(this, doiKieu); } }, [h('span', { txt: tenKy(a, b) }), hinh('xuong'), VO ? vongMoi() : ''])), h('div', { class: 'lui' }, [nutLui('Kỳ trước', -1), nutLui('Kỳ sau', 1, b > nay)])]);
   function doiKieu(x) { if (x === ky) return; if (chon) moc = tuIso(chon); else if (nay >= a && nay < b) moc = nay; ky = x; chon = ''; ve(); }
   var moiKieu = namy || ky === 'thang', thuKy = moiKieu ? tongThu(ds) : 0, dbDu = db && moiKieu ? duBaoDu(db, a) : null;
-  function bieuCot() { return [h('div', { class: 'cot' }, cot.map(function (c) {
-      return h('button', { 'aria-pressed': String(c.s === sang), 'aria-label': c.ten + ': ' + vnd(c.v), title: c.ten + ': ' + vnd(c.v), on: function () {
+  var tuDau = ngayDau() > iso(ba) ? tuIso(ngayDau()) : ba, denNay = nay < bb ? cong(nay, 1) : bb, bqNgay = namy ? 0 : cot.reduce(function (s, c) { return s + c.v; }, 0) / Math.max(1, Math.round((denNay - tuDau) / 864e5));
+  /** Cột từng ngày: có đường bình quân. Tháng thì có trục số và tô riêng cuối tuần, tuần thì ghi số trên từng cột. */
+  function bieuCot() {
+    var dai = cot.length > 7, truc = dai && max ? vachTruc(max) : [], tren = truc[truc.length - 1] || max || 1, lonNhat = dai ? cot.map(function (c) { return c.v; }).indexOf(max) : -1;
+    return [h('div', { class: 'cot' + (dai ? ' luoit' : '') }, truc.map(function (v) { return h('u', { 'aria-hidden': 'true', style: 'bottom:' + v / tren * 100 + '%' }, h('span', { txt: ganK(v) })); }).concat(cot.map(function (c, i) {
+      return h('button', { class: dai && c.a.getDay() % 6 === 0 ? 'cn' : null, 'aria-pressed': String(c.s === sang), 'aria-label': c.ten + ': ' + vnd(c.v), title: c.ten + ': ' + vnd(c.v), on: function () {
         if (ky === 'ngay') { if (c.a <= nay) moc = c.a; } else chon = chon === c.s ? '' : c.s; ve();
-      } }, h('i', { style: 'height:' + (c.v ? Math.max(3, c.v / max * 100) : 0) + '%' }));
-    })),
+      } }, [h('i', { style: 'height:' + (c.v ? Math.max(dai ? 1.5 : 3, c.v / tren * 100) : 0) + '%' }), c.v && (!dai || i === lonNhat) ? h('em', { 'aria-hidden': 'true', class: dai && i < 2 ? 'tr' : dai && i > cot.length - 3 ? 'ph' : null, style: 'bottom:' + Math.max(3, c.v / tren * 100) + '%', txt: ganK(c.v) }) : ''].filter(Boolean));
+    })).concat(bqNgay ? h('s', { 'aria-hidden': 'true', style: 'bottom:' + bqNgay / tren * 100 + '%' }) : [])),
     h('div', { class: 'truc', 'aria-hidden': 'true' }, cot.map(function (c) {
       var n = c.a.getDate();
-      return h('span', { txt: namy ? c.a.getMonth() + 1 : cot.length === 7 ? (c.a.getDay() ? 'T' + (c.a.getDay() + 1) : 'CN') : (n === 1 || n % 5 === 0 ? n : '') });
-    }))]; }
+      return h('span', { txt: cot.length === 7 ? (c.a.getDay() ? 'T' + (c.a.getDay() + 1) : 'CN') : (n === 1 || n % 5 === 0 ? n : '') });
+    })), bqNgay ? h('p', { class: 'gc', style: 'margin-top:10px' }, ['Nét đứt là mức bình quân ', h('b', { class: 'so', txt: vnd(Math.round(bqNgay / 1000) * 1000) }), ' một ngày.']) : ''].filter(Boolean); }
+  function chuGiaiNgay() { return h('div', { class: 'chugiai' }, [['var(--cot)', 'Ngày thường'], ['var(--chi)', 'Cuối tuần']].concat(dc ? [['var(--chon)', 'Đang xem']] : []).map(function (x) { return h('span', {}, [h('span', { class: 'cham', style: 'background:' + x[0] }), x[1]]); })); }
   var nutDuBao = db && (dbDu ? h('button', { class: 'dubao', style: 'margin-top:8px', on: function () { hopDuBaoDu(dbDu, db, a); } }, [dbDu.du < 0 ? 'Dự báo cuối tháng chi vượt thu khoảng ' : 'Dự báo cuối tháng còn dư khoảng ', h('b', { class: 'so', txt: gon(Math.round(Math.abs(dbDu.du) / 1e5) * 1e5) }), ' ›'])
     : h('button', { class: 'dubao', on: function () { hopDuBao(db, a.getMonth() + 1); } }, ['Với đà này, ' + (moiKieu ? 'chi ' : '') + 'tháng ' + (a.getMonth() + 1) + ' khoảng ', h('b', { class: 'so', txt: gon(Math.round(db.tong / 1e5) * 1e5) }), ' ›']));
   var nutTk = ky === 'thang' && (moiKieu || !dc) && nay >= b && h('button', { class: 'dubao', style: 'color:var(--nhan);font-weight:600', txt: 'Xem tổng kết tháng ' + (a.getMonth() + 1) + ' ›', on: function () { moTk(a); } });
@@ -1314,7 +1362,7 @@ function manTong(phan) {
   sapDaoHan().forEach(function (x) { nhac.push({ mau: 'cho', icon: nhomTs(x.a.l).icon, ten: nhomTs(x.a.l).ten + ' ' + tenTs(x.a), ngan: tenTs(x.a) + ' đáo hạn', phu: x.chu, on: function () { hopTs(x.a); } }); });
   if (moiKieu) {
     P.thuchi = theBieu(namy ? a.getFullYear() : null, a);
-    P.ngay = namy ? tungThang(a) : [h('div', { class: 'the lot' }, [h('div', { class: 'gc', style: 'margin:0', role: 'status' }, dc ? [dc.ten + ': ', h('b', { class: 'so', txt: vnd(dc.v) }), '. Bấm lại cột để xem cả tháng'] : [soSanh(a, tong, kt).replace(/^Nhiều hơn/, 'Chi nhiều hơn').replace(/^Ít hơn/, 'Chi ít hơn') || 'Bấm một cột để xem riêng ngày đó'])].concat(bieuCot()))];
+    P.ngay = namy ? tungThang(a) : [h('div', { class: 'the lot' }, [chuGiaiNgay()].concat(bieuCot(), dc ? [] : h('p', { class: 'gc', txt: [soSanh(a, tong, kt).replace(/^Nhiều hơn/, 'Chi nhiều hơn').replace(/^Ít hơn/, 'Chi ít hơn'), 'Bấm một cột để xem riêng ngày đó.'].filter(Boolean).join('. ') })))];
     if (nguoi === 'nha' && coVo() && (tong || thuKy)) P.nguoi = [h('div', { class: 'the' }, ['chong', 'vo'].map(function (x) {
       var cuaX = ds.filter(function (t) { return cua(t) === x; }), t1 = tongThu(cuaX), c1 = tongChi(cuaX);
       return h('button', { class: 'dong', on: function () { nguoi = x; toiTong(); } }, [h('span', { class: 'ic', 'aria-hidden': 'true', style: '--m:' + MAUNG[x], txt: x === 'vo' ? '👩' : '👨' }),
@@ -1350,7 +1398,7 @@ function manTong(phan) {
   var top5 = xem.filter(laChi).sort(function (x, y) { return y.a - x.a; }).slice(0, 10);
   if (top5.length) P.lon = [h('div', { class: 'the' }, top5.map(function (t) { return dongTx(t, true); }))];
   if (phan) { // trang chi tiết của một ô
-    if (phan === 'ngay' && dc) { if (P.chi) P.ngay.push(h('h2', { txt: 'Chi vào đâu' }), P.chi[0]); P.ngay = P.ngay.concat(trongNgay.length ? trongNgay : h('div', { class: 'trong', txt: dc.ten + (dc.ten === 'Hôm nay' ? ' chưa có khoản nào.' : ' không có khoản nào.') })); }
+    if (phan === 'ngay' && dc) { P.ngay.push(h('h2', { role: 'status', txt: dc.ten + ', ' + vnd(dc.v) })); if (P.chi) P.ngay.push(P.chi[0]); P.ngay = P.ngay.concat(trongNgay.length ? trongNgay : h('div', { class: 'trong', txt: dc.ten + (dc.ten === 'Hôm nay' ? ' chưa có khoản nào.' : ' không có khoản nào.') })); }
     var o = P[phan];
     return [dauCon(phan === 'ngay' && namy ? 'Chi từng tháng' : phan === 'nguoi' && !moiKieu ? 'Mỗi người chi' : CT[phan]), h('p', { class: 'nho phuct', txt: (dc && phan !== 'ngay' ? dc.ten : tenKy(a, b)) + (phan === 'nguoi' ? '' : ', ' + TEN[nguoi].toLowerCase()) + (phan === 'chi' && theoCu ? '. So sánh với ' + kt.ten.replace('cùng kỳ ', '') : '') })]
       .concat(o && o.length ? o : h('div', { class: 'trong', txt: 'Không có khoản nào trong kỳ này.' }));
@@ -1363,10 +1411,12 @@ function manTong(phan) {
   }
   if (moiKieu && xem.length) {
     var th = namy ? thangThuChi(a.getFullYear(), 0, 11, true) : thangThuChi(a.getFullYear(), a.getMonth() - 5, a.getMonth(), true).filter(function (x) { return x.co; }), mt = Math.max.apply(null, th.map(function (x) { return Math.max(x.thu, x.chi); })) || 1, vuot = th.filter(function (x) { return x.vuot; });
-    cao.push(oTom('Thu và chi', h('span', { class: 'cotnho kep' }, th.map(function (x) { return h('span', {}, [h('i', { style: 'background:var(--thu);height:' + x.thu / mt * 100 + '%' }), h('i', { style: 'background:var(--chi);height:' + x.chi / mt * 100 + '%' })]); })),
-      vuot.length ? h('span', { class: 'hon', txt: (vuot.length > 2 ? vuot.length + ' tháng' : hoaDau(keTen(vuot.map(function (x, i) { return i ? x.ten.replace('tháng ', '') : x.ten; })))) + ' vượt thu' }) : namy ? '12 tháng trong năm' : th.length < 2 ? 'Tháng đầu tiên' : th.length + ' tháng gần đây', function () { moCt('thuchi'); }));
+    if (!namy) th = th.slice(-4); mt = Math.max.apply(null, th.map(function (x) { return Math.max(x.thu, x.chi); })) || 1; vuot = th.filter(function (x) { return x.vuot; });
+    var thDu = th[th.length - 1];
+    cao.push(oTom('Thu và chi', h('span', {}, [h('span', { class: 'cotnho kep' }, th.map(function (x) { return h('span', {}, [h('i', { style: 'background:var(--thu);height:' + x.thu / mt * 100 + '%' }), h('i', { style: 'background:var(--chi);height:' + x.chi / mt * 100 + '%' })]); })), trucNho(th.map(function (x, i) { return namy ? (i % 3 && i !== 11 ? '' : i + 1) : 'T' + (x.d.getMonth() + 1); }))]),
+      vuot.length ? h('span', { class: 'hon', txt: (vuot.length > 2 ? vuot.length + ' tháng' : hoaDau(keTen(vuot.map(function (x, i) { return i ? x.ten.replace('tháng ', '') : x.ten; })))) + ' vượt thu' }) : namy ? '12 tháng trong năm' : thDu && thDu.thu ? [(nay >= b ? hoaDau(thDu.ten) : 'Tháng này') + ' dư ', h('b', { class: 'so', txt: ngan1(thDu.thu - thDu.chi) })] : th.length < 2 ? 'Tháng đầu tiên' : th.length + ' tháng gần đây', function () { moCt('thuchi'); }));
     var tu = ngayDau() > iso(a) ? tuIso(ngayDau()) : a, den = nay < b ? cong(nay, 1) : b, soNgay = Math.max(1, Math.round((den - tu) / 864e5)), soThang = cot.filter(function (c) { return c.v; }).length || 1;
-    if (tong) cao.push(oTom(namy ? 'Chi từng tháng' : CT.ngay, h('span', { class: 'cotnho' }, cot.map(function (c) { return h('i', { style: 'height:' + (c.v ? Math.max(4, c.v / max * 100) : 0) + '%' }); })), ['Bình quân ', h('b', { class: 'so', txt: ngan1(Math.round(tong / (namy ? soThang : soNgay) / 1000) * 1000) })], function () { moCt('ngay'); }));
+    if (tong) cao.push(oTom(namy ? 'Chi từng tháng' : CT.ngay, namy ? duongNho(cot, nay) : h('span', {}, [h('span', { class: 'cotnho' }, cot.map(function (c) { return h('i', { class: c.s === iso(nay) ? 'nay' : null, style: 'height:' + (c.v ? Math.max(4, c.v / max * 100) : 0) + '%' }); }).concat(h('s', { style: 'bottom:' + bqNgay / max * 100 + '%' }))), trucNho(cot.map(function (c, i) { return i && (i + 1) % 10 ? '' : i + 1; }))]), ['Bình quân ', h('b', { class: 'so', txt: ngan1(Math.round(tong / (namy ? soThang : soNgay) / 1000) * 1000) })], function () { moCt('ngay'); }));
   }
   if (P.nguoi) {
     var nn = ['chong', 'vo'].map(function (x) { var d = xem.filter(function (t) { return cua(t) === x; }); return { x: x, t: moiKieu ? tongThu(d) : 0, c: tongChi(d) }; }), du2 = nn[0].t && nn[1].t;
@@ -1856,16 +1906,17 @@ function hoaDau(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 /** Biểu đồ thu và chi: cả năm (nam) hoặc 6 tháng gần tháng a. Chưa đủ 2 tháng có khoản thu thì chưa hiện ở trang tháng. */
 function theBieu(nam, a) {
   var ds = nam ? thangThuChi(nam, 0, 11, true) : thangThuChi(a.getFullYear(), a.getMonth() - 5, a.getMonth(), true).filter(function (x) { return x.co; });
-  var max = Math.max.apply(null, ds.map(function (x) { return Math.max(x.thu, x.chi); })) * 1.12 || 1, vuot = ds.filter(function (x) { return x.vuot; }), coThu = ds.some(function (x) { return x.thu; });
+  var max = Math.max.apply(null, ds.map(function (x) { return Math.max(x.thu, x.chi); })) * 1.12 || 1, vuot = ds.filter(function (x) { return x.vuot; }), coThu = ds.some(function (x) { return x.thu; }), nay = thangNay();
   function cot(v, mau) { return h('i', { style: 'background:' + mau + ';height:' + (v ? Math.max(1.5, v / max * 100) : 0) + '%' }); }
-  return [h('h2', { txt: nam || ds.length < 2 ? 'Thu và chi theo tháng' : 'Thu và chi ' + ds.length + ' tháng gần đây' }), h('div', { class: 'the lot' }, [
-    h('div', { class: 'chugiai' }, [h('span', {}, [h('span', { class: 'cham', style: 'background:var(--thu)' }), 'Thu']), h('span', {}, [h('span', { class: 'cham', style: 'background:var(--chi)' }), 'Chi']), h('span', { txt: 'triệu đồng' })]),
+  function so1(v, lop) { return !nam && v ? h('em', { 'aria-hidden': 'true', class: lop, style: 'bottom:' + Math.max(1.5, v / max * 100) + '%', txt: soTr(v) }) : null; }
+  return [h('h2', { txt: nam || ds.length < 2 ? 'Thu và chi theo tháng' : 'Thu và chi ' + ds.length + ' tháng gần đây' }), h('div', { class: 'the lot' + (nam ? ' namm' : '') }, [
+    h('div', { class: 'chugiai' }, [h('span', {}, [h('span', { class: 'cham', style: 'background:var(--thu)' }), 'Thu']), h('span', {}, [h('span', { class: 'cham', style: 'background:var(--chi)' }), 'Chi']), h('span', { class: 'dv', txt: 'triệu đồng' })]),
     h('div', { class: 'bd' }, ds.map(function (x) {
-      return h('button', { disabled: x.co ? null : '', style: 'opacity:1', 'aria-label': hoaDau(x.ten) + ': thu ' + vnd(x.thu) + ', chi ' + vnd(x.chi) + (x.vuot ? ', chi vượt thu' : ''), on: function () { ky = 'thang'; moc = x.d; chon = ''; toiTong(); } }, [cot(x.thu, 'var(--thu)'), cot(x.chi, 'var(--chi)'),
-        x.vuot ? h('em', { style: 'bottom:' + x.chi / max * 100 + '%', txt: '−' + ((x.chi - x.thu) / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) }) : null]);
+      return h('button', { disabled: x.co ? null : '', style: 'opacity:1', 'aria-label': hoaDau(x.ten) + ': thu ' + vnd(x.thu) + ', chi ' + vnd(x.chi) + (x.vuot ? ', chi vượt thu' : ''), on: function () { ky = 'thang'; moc = x.d; chon = ''; toiTong(); } }, [cot(x.thu, 'var(--thu)'), cot(x.chi, 'var(--chi)'), so1(x.thu, 'thu'), so1(x.chi, 'ch')]);
     })),
-    h('div', { class: 'trucbd', 'aria-hidden': 'true' }, ds.map(function (x) { return h('span', { class: x.vuot ? 'hon' : null, txt: 'T' + (x.d.getMonth() + 1) }); })),
-    h('p', { class: 'gc', style: 'margin-top:10px' }, [vuot.length ? h('b', { class: 'hon', txt: hoaDau(keTen(vuot.map(function (x) { return x.ten; }))) + ' chi vượt thu.' }) : coThu ? 'Chưa tháng nào chi vượt thu.' : 'Chưa ghi khoản thu nào.', ' Bấm vào một tháng để xem chi tiết.'])])];
+    h('div', { class: 'trucbd', 'aria-hidden': 'true' }, ds.map(function (x) { return h('span', { class: iso(x.d).slice(0, 7) === nay ? 'nay' : null, txt: (nam ? '' : 'T') + (x.d.getMonth() + 1) }); })),
+    coThu ? h('div', { class: 'trucbd du', 'aria-hidden': 'true' }, ds.map(function (x) { return h('span', { class: x.vuot ? 'hon' : x.thu ? 'thu' : null, txt: !x.co ? '' : x.thu ? (x.vuot ? '−' : '+') + soTr(Math.abs(x.thu - x.chi)) : '–' }); })) : null,
+    h('p', { class: 'gc', style: 'margin-top:10px' }, [coThu ? 'Dòng dưới cùng là số còn dư mỗi tháng. ' : 'Chưa ghi khoản thu nào. ', vuot.length ? h('b', { class: 'hon', txt: hoaDau(keTen(vuot.map(function (x) { return x.ten; }))) + ' chi vượt thu.' }) : 'Bấm vào một tháng để xem chi tiết.'])].filter(Boolean))];
 }
 /** Thẻ còn dư của trang tổng kết. */
 function theDu(dau0, thu, chi, them, dong, duoi) {
@@ -2080,7 +2131,7 @@ function moVay(t, san, ve1) {
    Mỗi tháng chốt một lần; S.chot[tháng] = { l: lúc nhập, v: { mã: [giá trị, nhóm] } }. */
 var kyTs = 'thang', mocTs = dau(new Date()), cheSo = true, boNha = true, chotNhap = {};
 var VAY_TS = { cvay: { id: 'cvay', ten: 'Cho vay', icon: '🤝' }, dvay: { id: 'dvay', ten: 'Đi vay người quen', icon: '🤝' } };
-var MAU_TS = { tien: '#5a8f1e', tk: '#2f80f0', tck: '#8b5cf6', tkiem: '#14a06a', vang: '#d99a00', nte: '#1395a8', cp: '#c93a86', ccq: '#7b5cfa', tp: '#e06a1c', nd: '#4c5cf0', tskhac: '#9a6a3c', cvay: '#8a94a6' };
+var MAU_TS = { tien: '#5a8f1e', tk: '#2f80f0', tck: '#8b5cf6', tkiem: '#14a06a', vang: '#d99a00', nte: '#1395a8', cp: '#c93a86', ccq: '#4c5cf0', tp: '#e06a1c', nd: '#7b5cfa', tskhac: '#9a6a3c', cvay: '#8a94a6' };
 function nhomTs(l) { return VAY_TS[l] || NHOM_TS.concat(S.them).filter(function (n) { return n.id === l; })[0] || NHOM_TS.filter(function (n) { return n.id === 'tskhac'; })[0]; }
 function tatTs() { return NHOM_TS.slice(0, -2).concat(S.them.filter(function (n) { return n.l === 'ts'; }), NHOM_TS.slice(-2)); }
 function theoGia(l) { return l === 'vang' || l === 'nte' || l === 'cp' || l === 'ccq'; }
@@ -2267,33 +2318,45 @@ function manTs() {
   ra.push(h('h2', { txt: 'Tài sản ròng qua từng tháng' }), diem0.length > 1 ? duongTs(diem0) : h('div', { class: 'the', style: 'padding:14px' }, h('p', { class: 'nho', style: 'margin:0', txt: 'Biểu đồ hiện khi có từ hai tháng trở lên. Mỗi tháng chốt một lần là thêm một điểm.' })));
   var coNha = q.loai.nd > 0, ds = xepLoai(loai.filter(function (l) { return !laNo(l) && q.loai[l] > 0 && !(boNha && coNha && l === 'nd'); })), t0 = ds.reduce(function (s, l) { return s + q.loai[l]; }, 0);
   ra.push(h('div', { class: 'hang', style: 'align-items:center' }, [h('h2', { txt: 'Tài sản nằm ở đâu' }), coNha ? h('button', { class: 'lk', style: 'font-size:13px;margin-top:12px', txt: boNha ? 'Tính cả nhà đất' : 'Bỏ nhà đất ra', on: function () { boNha = !boNha; ve(); } }) : null]));
-  if (ds.length) ra.push(h('div', { class: 'the' }, ds.map(function (l) { return h('div', { class: 'dong' }, [icTs(l), h('span', { class: 'gi' }, [h('b', { txt: nhomTs(l).ten }), h('div', { class: 'vach', style: 'background:' + (MAU_TS[l] || mauNhom(l)) + ';width:' + q.loai[l] / q.loai[ds[0]] * 100 + '%' })]), h('span', { style: 'text-align:right' }, [h('div', { class: 'tien so', txt: che(q.loai[l]) }), h('div', { class: 'nho', txt: phanTram(q.loai[l], t0) })])]); })));
+  function mauL(l) { return MAU_TS[l] || mauNhom(l); }
+  if (ds.length) ra.push(h('div', { class: 'the' }, [h('div', { class: 'doan', 'aria-hidden': 'true' }, ds.map(function (l) { return h('i', { style: 'background:' + mauL(l) + ';flex-grow:' + q.loai[l] / t0 }); }))].concat(ds.map(function (l) { return h('div', { class: 'dong', style: 'min-height:44px' }, [h('i', { class: 'ovuong', 'aria-hidden': 'true', style: 'background:' + mauL(l) }), h('span', { class: 'gi' }, h('b', { txt: nhomTs(l).ten })), h('span', { class: 'tien so', txt: che(q.loai[l]) }), h('span', { class: 'nho so', style: 'width:54px;text-align:right;flex:none', txt: phanTram(q.loai[l], t0) })]); }))));
   else ra.push(h('div', { class: 'the', style: 'padding:14px' }, h('p', { class: 'nho', style: 'margin:0', txt: 'Ngoài nhà đất chưa có tài sản nào.' })));
   return ra;
 }
-/** Cột tăng giảm của 4 quý; quý giảm vẽ xuống dưới vạch. */
+/** Cột tăng giảm của 4 quý; quý giảm vẽ xuống dưới vạch. Chưa quý nào so được thì hiện một dòng giải thích. */
 function cotQuy(a) {
   var y = a.getFullYear(), v = [0, 1, 2, 3].map(function (i) { var k = kyTaiSan('quy', new Date(y, i * 3, 1)); return k.cuoi && k.dau ? k.cuoi.rong - k.dau.rong : null; });
-  var tren = Math.max.apply(null, v.concat(0)), duoi = Math.min.apply(null, v.concat(0)), H = 104, k = 84 / (tren - duoi || 1), goc = 18 + tren * k, e = svg('svg', { viewBox: '0 0 332 ' + (H + 38), class: 'hinhts', role: 'img', 'aria-label': cheSo ? 'Biểu đồ đang che số' : v.map(function (x, i) { return 'Quý ' + (i + 1) + ': ' + (x == null ? 'chưa có' : (x < 0 ? 'giảm ' : 'tăng ') + vnd(Math.abs(x))); }).join(', ') });
-  function chu(x, y1, s, dam) { var t = svg('text', { x: x, y: y1, 'text-anchor': 'middle', style: 'fill:var(' + (dam ? '--chu' : '--phu') + ');font-weight:' + (dam ? 600 : 400) }); t.textContent = s; e.append(t); }
+  if (!v.some(function (x) { return x != null; })) return h('div', { class: 'the', style: 'padding:14px' }, h('p', { class: 'nho', style: 'margin:0', txt: 'Biểu đồ hiện khi có từ hai lần chốt trở lên. Mỗi tháng chốt một lần.' }));
+  var tren = Math.max.apply(null, v.concat(0)), duoi = Math.min.apply(null, v.concat(0)), k = 112 / (tren - duoi || 1), goc = 20 + tren * k, day = 20 + 112 + (duoi ? 18 : 0), e = svg('svg', { viewBox: '0 0 332 ' + (day + 24), class: 'hinhts', role: 'img', 'aria-label': cheSo ? 'Biểu đồ đang che số' : v.map(function (x, i) { return 'Quý ' + (i + 1) + ': ' + (x == null ? 'chưa có' : (x < 0 ? 'giảm ' : 'tăng ') + vnd(Math.abs(x))); }).join(', ') });
   v.forEach(function (n, i) {
-    var x = 18 + i * 82, dang = i === Math.floor(a.getMonth() / 3), cao = Math.max(2, Math.abs(n || 0) * k), y1 = n < 0 ? goc : goc - cao, b;
-    if (n != null) { b = svg('rect', { x: x, y: y1, width: 50, height: cao, rx: Math.min(5, cao / 2), style: 'fill:' + (n < 0 ? 'var(--loi)' : 'var(--chi)') + ';opacity:' + (dang ? 1 : .4) }); e.append(b); chu(x + 25, n < 0 ? y1 + cao + 14 : y1 - 6, cheSo ? '•••' : (n > 0 ? '+' : n < 0 ? '−' : '') + ganGon(Math.abs(n)), dang); }
-    else chu(x + 25, goc - 6, '–');
-    chu(x + 25, H + 34, 'Quý ' + (i + 1), dang);
+    var x = 16 + i * 82, dang = i === Math.floor(a.getMonth() / 3), cao = Math.max(2, Math.abs(n || 0) * k), so0 = cheSo ? '•••' : (n > 0 ? '+' : n < 0 ? '−' : '') + soTr(Math.abs(n));
+    if (n == null) chuSvg(e, x + 27, goc - 8, '–');
+    else if (n < 0) { e.append(svg('rect', { x: x, y: goc, width: 54, height: cao, rx: Math.min(8, cao / 2), style: 'fill:var(--loinen);opacity:' + (dang ? 1 : .5) })); chuSvg(e, x + 27, goc + cao + 14, so0, 'middle', dang ? 'dam' : '', 'font-size:13px'); }
+    else { e.append(cotBo(x, goc - cao, 54, cao, 'var(--thu)', 8, dang ? 1 : .5)); chuSvg(e, x + 27, goc - cao - 7, so0, 'middle', dang ? 'dam' : '', 'font-size:13px'); }
+    chuSvg(e, x + 27, day + 20, 'Quý ' + (i + 1), 'middle', dang ? 'dam' : '');
   });
-  e.append(svg('path', { d: 'M6 ' + goc + 'H326', style: 'stroke:var(--ke);stroke-width:1' })); return h('div', { class: 'the lot' }, e);
+  e.append(svg('path', { d: 'M0 ' + goc + 'H332', style: 'stroke:var(--ke);stroke-width:1' })); return h('div', { class: 'the lot' }, [h('div', { class: 'chugiai' }, h('span', { class: 'dv', txt: 'triệu đồng' })), e]);
 }
-function ganGon(n) { return n >= 1e9 ? (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tỷ' : (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tr'; }
-/** Đường tài sản ròng trong năm. ds: [[vị trí tháng 0–12, số liệu]]. */
+/** Đường tài sản ròng trong năm, bên dưới là tăng giảm giữa các lần chốt. ds: [[vị trí tháng 0–12, số liệu]]. */
 function duongTs(ds) {
-  var v = ds.map(function (x) { return x[1].rong; }), a = Math.min.apply(null, v), b = Math.max.apply(null, v), W = 332, x = function (i) { return 8 + i * (W - 16) / 12; }, y = function (n) { return b === a ? 58 : 26 + (b - n) / (b - a) * 62; }, p = ds.map(function (d) { return x(d[0]).toFixed(1) + ' ' + y(d[1].rong).toFixed(1); }), n = ds.length - 1;
-  var e = svg('svg', { viewBox: '0 0 332 118', class: 'hinhts', role: 'img', 'aria-label': cheSo ? 'Biểu đồ đang che số' : 'Từ ' + vnd(v[0]) + ' đến ' + vnd(v[n]) });
-  e.append(svg('path', { d: 'M' + p.join('L') + 'L' + x(ds[n][0]) + ' 98L' + x(ds[0][0]) + ' 98Z', style: 'fill:var(--chi);opacity:.1' }), svg('path', { d: 'M' + p.join('L'), style: 'fill:none;stroke:var(--chi);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round' }));
-  ds.forEach(function (d, i) { e.append(svg('circle', { cx: x(d[0]), cy: y(d[1].rong), r: i === n ? 4.5 : 2.4, style: 'fill:var(--chi)' })); });
-  function chu(px, py, s, dam) { var t = svg('text', { x: px, y: py, 'text-anchor': px < 40 ? 'start' : px > W - 40 ? 'end' : 'middle', style: 'fill:var(' + (dam ? '--chu' : '--phu') + ');font-weight:' + (dam ? 600 : 400) }); t.textContent = s; e.append(t); }
-  if (!cheSo) { if (ds[n][0] - ds[0][0] > 4) chu(x(ds[0][0]), y(v[0]) - 10, ganTy(v[0])); chu(x(ds[n][0]), y(v[n]) - 11, ganTy(v[n]), true); }
-  [[0, ds[0][0] ? '' : 'Đầu năm'], [3, 'T3'], [6, 'T6'], [9, 'T9'], [12, 'T12']].forEach(function (t) { if (t[1]) chu(x(t[0]), 114, t[1]); });
+  var v = ds.map(function (x) { return x[1].rong; }), a = Math.min.apply(null, v), b = Math.max.apply(null, v), n = ds.length - 1, x = function (i) { return 9 + i * 26; }, y = function (g) { return b === a ? 80 : +(34 + (b - g) / (b - a) * 82).toFixed(1); }, p = ds.map(function (d) { return [x(d[0]), y(d[1].rong)]; }), B = 134;
+  var e = svg('svg', { viewBox: '0 0 332 246', class: 'hinhts', role: 'img', 'aria-label': cheSo ? 'Biểu đồ đang che số' : 'Từ ' + vnd(v[0]) + ' đến ' + vnd(v[n]) }), noi = 'M' + p.map(function (q) { return q.join(' '); }).join('L');
+  e.append(nenMo(), svg('path', { d: noi + 'L' + p[n][0] + ' ' + B + 'L' + p[0][0] + ' ' + B + 'Z', style: 'fill:url(#nenmo)' }), svg('path', { d: noi, style: 'fill:none;stroke:var(--chi);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round' }), svg('path', { d: 'M0 ' + B + 'H332', style: 'stroke:var(--ke)' }));
+  p.forEach(function (q, i) { e.append(svg('circle', { cx: q[0], cy: q[1], r: i === n ? 5 : 2.6, style: 'fill:var(--chi);stroke:var(--khe);stroke-width:' + (i === n ? 2 : 0) })); });
+  /** Chỗ trống phía trên đường trong khoảng ngang x1 đến x2. */
+  function dinh(x1, x2) { return Math.min.apply(null, p.map(function (q, i) { var o = p[i + 1]; return q[0] >= x1 - 27 && q[0] <= x2 + 27 ? q[1] : o && q[0] < x1 && o[0] > x2 ? Math.min(q[1], o[1]) : 999; })); }
+  if (!cheSo) {
+    if (ds[n][0] - ds[0][0] > 5) chuSvg(e, Math.max(0, p[0][0] - 9), dinh(p[0][0], p[0][0] + 70) - 9, (ds[0][0] ? '' : 'Đầu năm ') + ganTy(v[0]), 'start');
+    var giua = p[n][0] < 60 ? 'start' : p[n][0] > 270 ? 'end' : 'middle'; chuSvg(e, giua === 'end' ? Math.min(332, p[n][0] + 14) : giua === 'start' ? 0 : p[n][0], dinh(p[n][0] - 34, p[n][0]) - 12, ganTy(v[n]), giua, 'dam');
+  }
+  for (var i = 1; i < 13; i++) chuSvg(e, x(i), 150, i, 'middle', '', 'font-size:11px');
+  chuSvg(e, 0, 176, 'Tăng, giảm mỗi tháng (triệu đồng)', 'start', '', 'font-size:11px');
+  var l = ds.slice(1).map(function (d, i) { return [d[0], v[i + 1] - v[i]]; }), up = Math.max.apply(null, l.map(function (d) { return d[1]; }).concat(0)), down = -Math.min.apply(null, l.map(function (d) { return d[1]; }).concat(0)), k = 32 / (up + down || 1), g0 = 196 + up * k;
+  l.forEach(function (d) {
+    var cao = Math.max(1.5, Math.abs(d[1]) * k), x0 = x(d[0]) - 7, tr = Math.abs(d[1]) / 1e6, chu = cheSo ? '••' : (d[1] > 0 ? '+' : d[1] < 0 ? '−' : '') + tr.toLocaleString('vi-VN', { maximumFractionDigits: tr < 10 ? 1 : 0 });
+    if (d[1]) e.append(d[1] < 0 ? svg('rect', { x: x0, y: g0, width: 14, height: cao, rx: Math.min(3, cao / 2), style: 'fill:var(--loinen)' }) : cotBo(x0, g0 - cao, 14, cao, 'var(--thu)', 3)); chuSvg(e, x0 + 7, d[1] < 0 ? g0 + cao + 11 : g0 - cao - 4, chu, 'middle', '', 'font-size:10px');
+  });
+  e.append(svg('path', { d: 'M0 ' + g0 + 'H332', style: 'stroke:var(--ke)' }));
   return h('div', { class: 'the lot' }, e);
 }
 
