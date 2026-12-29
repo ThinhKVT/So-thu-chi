@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="44aa7b09bf61">
+<meta name="ban" content="3e9cdbe2252f">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -1862,6 +1862,7 @@ function manTong(phan) {
     P.ngay = namy ? tungThang(a) : [h('div', { class: 'the lot' }, [chuGiaiNgay()].concat(bieuCot(), dc ? [] : h('p', { class: 'gc', txt: [soSanh(a, tong, kt).replace(/^Nhiều hơn/, 'Chi nhiều hơn').replace(/^Ít hơn/, 'Chi ít hơn'), 'Bấm một cột để xem riêng ngày đó.'].filter(Boolean).join('. ') })))];
     if (thuKy) P.thuchi.push(h('h2', { txt: 'Thu từ đâu' }), h('div', { class: 'the' }, hangThu(theoThu(ds), function (id) { locLoai = ''; locNhom = id; locKy = { a: iso(a), b: iso(b), ten: tenKy(a, b) }; tim = ''; mo('ds'); })));
   }
+  else if (phan === 'ngay') P.ngay = [h('div', { class: 'the lot' }, bieuCot().concat(h('p', { class: 'gc', txt: ky === 'tuan' ? (dc ? 'Bấm lại cột để xem cả tuần.' : 'Bấm một cột để xem riêng ngày đó.') : 'Bấm một cột để sang ngày đó.' })))]; // xem theo ngày hoặc theo tuần
   var theo = theoNhom(xem), theoCu = kt ? theoNhom(kt.ds) : null;
   var ids = Object.keys(theo).filter(function (x) { return theo[x] > 0; }).sort(function (x, y) { return theo[y] - theo[x]; });
   if (ids.length) {
@@ -1876,6 +1877,10 @@ function manTong(phan) {
   if (top5.length > 1 && P.chi && phan === 'chi') P.chi.push(h('h2', { txt: 'Khoản chi lớn nhất' }), h('div', { class: 'the' }, top5.slice(0, lonDu ? 10 : 5).map(function (t) { return dongTx(t, 'gon'); })), !lonDu && top5.length > 5 ? h('button', { class: 'nut nhe', txt: 'Xem đủ ' + top5.length + ' khoản', on: function () { lonDu = true; ve(); } }) : '');
   if (phan) { // trang chi tiết của một ô
     if (phan === 'ngay' && dc) { P.ngay.push(h('h2', { role: 'status', txt: dc.ten + ', ' + vnd(dc.v) })); if (P.chi) P.ngay.push(P.chi[0]); P.ngay = P.ngay.concat(trongNgay.length ? trongNgay : h('div', { class: 'trong', txt: dc.ten + (dc.ten === 'Hôm nay' ? ' chưa có khoản nào.' : ' không có khoản nào.') })); }
+    if (phan === 'ngay' && !moiKieu && !dc) { // chưa chọn cột: cả tuần, hoặc ngày đang xem
+      var tenK = ky === 'tuan' ? 'Cả tuần' : tenKy(a, b); P.ngay.push(h('h2', { role: 'status', txt: tenK + ', ' + vnd(tong) })); if (P.chi) P.ngay.push(P.chi[0]);
+      if (!P.chi) P.ngay.push(h('div', { class: 'trong', txt: ky === 'tuan' ? 'Tuần này không có khoản nào.' : tenK + (tenK === 'Hôm nay' ? ' chưa có khoản nào.' : ' không có khoản nào.') })); P.ngay = P.ngay.concat(trongNgay);
+    }
     var o = P[phan];
     return [dauCon(phan === 'ngay' && namy ? 'Chi từng tháng' : CT[phan], tenKy(a, b)), hangKy({ ten: dc && phan !== 'ngay' ? dc.ten : tenKy(a, b), phu: phan === 'chi' && theoCu ? 'so với ' + kt.ten.replace('cùng kỳ ', '') : '', lui: function () { doi(-1); }, toi: b > nay ? null : function () { doi(1); }, ng: true, kieu: [phan === 'thuchi' ? KIEU_KY.slice(2) : KIEU_KY, ky, doiKieu] })]
       .concat(o && o.length ? o : h('div', { class: 'trong', txt: 'Không có khoản nào trong kỳ này.' }));
