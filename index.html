@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="ccd1d49b2fa0">
+<meta name="ban" content="842e2cd6b8f8">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -1716,7 +1716,7 @@ function moiTruoc(a, b) { return a.t < b.t ? 1 : -1; }
 
 var KIEU_KY = [['ngay', 'Ngày'], ['tuan', 'Tuần'], ['thang', 'Tháng'], ['nam', 'Năm']];
 var ctPhan = 'chi', CT = { chi: 'Chi vào đâu', thuchi: 'Thu và chi', ngay: 'Chi từng ngày' }, lonDu = false;
-function toiTong() { if (tab === 'tong') { ve(); scrollTo(0, 0); } else mo('tong'); }
+function toiTong() { if (tab === 'tong') { ve(); scrollTo(0, 0); } else { tongCu = null; mo('tong'); } } // bấm một tháng trên biểu đồ Thu và chi: Tổng quan đi tới đúng tháng đó
 /** Mở trang chi tiết của một ô trên Tổng quan, giữ nguyên kỳ và người đang xem. */
 function moCt(p) { if (ky === 'thang' || ky === 'nam') chon = ''; ctPhan = p; lonDu = false;
   var k = khoang(moc), n = dau(new Date()); if (p === 'ngay' && ky === 'thang' && n >= k[0] && n < k[1]) chon = iso(n); // mở ra là thấy khoản chi hôm nay
@@ -4318,8 +4318,12 @@ function nhacLe() {
 /* ---- khung ---- */
 var PHU = { dx: 'cd', dk: 'cd', nho: 'cd', sl: 'cd', dip: 'cd', mdip: 'cd', hh: 'cd', mhh: 'cd', bh: 'cd', lich: 'cd', nhle: 'cd', luong: 'cd', vay: 'cd', mvay: 'cd', nhom: 'cd', nh: 'tong', xep: 'ds', chot: 'ts', mt: 'ts', ns: 'tong', nv: 'cd', tk: 'tong', tkn: 'tong', ct: 'tong', sap: 'tong', cs: 'tong', db: 'tong' }; // trang con và tab mà nó thuộc về
 var duong = ['tong'], cuonTrang = {}; // các trang đã đi qua, từ Tổng quan đến trang đang xem
+/** Kỳ và người của Tổng quan lúc mở một trang con. Đổi kỳ trong trang con không làm đổi Tổng quan khi quay lại. */
+var tongCu = null;
 function mo(t) {
   var i = duong.indexOf(t); cuonTrang[tab] = scrollY;
+  if (tab === 'tong' && t !== 'tong') tongCu = PHU[t] ? { ky: ky, moc: moc, chon: chon, nguoi: nguoi } : null;
+  if (t === 'tong') { if (tongCu) { ky = tongCu.ky; moc = tongCu.moc; chon = tongCu.chon; nguoi = tongCu.nguoi; } tongCu = null; }
   if (i >= 0) duong.length = i + 1; else if (PHU[t] || t === 'ds' && tab === 'ct') duong.push(t); else duong = ['tong', t];
   if (t === 'tong' && (ky === 'thang' || ky === 'nam')) chon = ''; // ngày đang chọn chỉ dùng trong trang Chi từng ngày
   if (t === 'xep' && i < 0) { timX = ''; locX = { ng: 'nha', kh: '', xep: 'lan' }; }
