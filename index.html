@@ -15,15 +15,15 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="ae5d833f5782">
+<meta name="ban" content="002db28499d3">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
 @font-face{font-family:"MiSans Latin";src:url(https://cdn.jsdelivr.net/npm/@fontpkg/mi-sans-latin-vf@4.7.0/MiSansLatinVF.ttf) format("truetype");font-weight:150 700;font-display:swap}
-:root,[data-nen=goc]{--nen:#e9eef6;--v1:#ffd9bd;--v2:#bcd8ff;--v3:#c9f0e4;--v4:#ddd3ff;
+:root,[data-nen=goc]{--hop:#ecf1f9;--nen:#e9eef6;--v1:#ffd9bd;--v2:#bcd8ff;--v3:#c9f0e4;--v4:#ddd3ff;
 --the:rgba(255,255,255,.7);--dac:#fff;--kinh:rgba(249,251,254,.86);--vien:rgba(255,255,255,.9);--bong:0 10px 30px rgba(52,78,122,.11);--bongcao:0 12px 36px rgba(38,58,98,.22);
 --nhieu:#d8412f;--it:#12875a;--pha:#8a94a6;--chu:#10141c;--phu:#566072;--ke:rgba(30,50,90,.09);--nhan:#0f62f0;--nen2:#0f62f0;--trennhan:#fff;--nhat:rgba(15,98,240,.11);--cot:#9dc0fb;--chon:#ff6900;--mo:#a9b6ca;--ray:rgba(40,60,100,.09);--loi:#c92a1e;--loinen:#d63327;--khe:#f8fafd;--thu:#14a06a;--thuchu:#0b7a4e;--chi:#0f62f0;color-scheme:light}
-@media (prefers-color-scheme:dark){:root,[data-nen=goc]{--nen:#090c13;--v1:#4a2a16;--v2:#132f5e;--v3:#0f3b36;--v4:#2d2452;
+@media (prefers-color-scheme:dark){:root,[data-nen=goc]{--hop:#181e2a;--nen:#090c13;--v1:#4a2a16;--v2:#132f5e;--v3:#0f3b36;--v4:#2d2452;
 --the:rgba(255,255,255,.085);--dac:#2c3547;--kinh:rgba(30,36,49,.9);--vien:rgba(255,255,255,.14);--bong:0 10px 30px rgba(0,0,0,.25);--bongcao:0 14px 40px rgba(0,0,0,.5);
 --nhieu:#d4503f;--it:#1f9a63;--pha:#fff;--chu:#f1f4fa;--phu:#a5b0c3;--ke:rgba(255,255,255,.09);--nhan:#7fb0ff;--nhat:rgba(110,165,255,.18);--cot:#37568b;--chon:#ff8433;--mo:#5c6981;--ray:rgba(255,255,255,.09);--loi:#ff9a90;--khe:#181c26;--thu:#25a873;--thuchu:#5fd6a5;--chi:#4f8cff;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -32,8 +32,8 @@ body,.nencu{--nenmau:radial-gradient(46vmax 40vmax at 88% 6%,var(--v1),transpare
 body{margin:0;background:var(--nen);color:var(--chu);font:400 15px/1.4 "MiSans Latin","MiSans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--nenmau)}
 /* nền theo tháng: màu của 12 tháng, cánh hoa rơi trên nền và cụm hoa trong thẻ đầu của Tổng quan */
-[data-nen="1"]{--nen:#fdf0f2;--v1:#ffc6d3;--v2:#ffe0d2;--v3:#d9efd4;--v4:#f6d3ea}[data-nen="2"]{--nen:#fff4e2;--v1:#ffcc8f;--v2:#ffe08a;--v3:#ffd3c0;--v4:#ffcab7}[data-nen="3"]{--nen:#f4effb;--v1:#e3cdf7;--v2:#cfd9ff;--v3:#d6eccf;--v4:#f3d3f1}[data-nen="4"]{--nen:#eef8ee;--v1:#d9f2b8;--v2:#c5ebf7;--v3:#c0ebc6;--v4:#f7f3c4}[data-nen="5"]{--nen:#eef6fd;--v1:#fccabc;--v2:#b0ddff;--v3:#c4ecbf;--v4:#ffd6a8}[data-nen="6"]{--nen:#fbf1f2;--v1:#ffc6da;--v2:#c2ebe4;--v3:#abe0cd;--v4:#ffdcc0}[data-nen="7"]{--nen:#eaf6fd;--v1:#ffe19a;--v2:#a4ddfb;--v3:#ffe9b8;--v4:#b0ecee}[data-nen="8"]{--nen:#ebf2f7;--v1:#c3d8ee;--v2:#b7dbe7;--v3:#b8e2d0;--v4:#d2d6ef}[data-nen="9"]{--nen:#f3effa;--v1:#ffd98a;--v2:#d6d0f8;--v3:#ffc9b5;--v4:#ddcef8}[data-nen="10"]{--nen:#fdf6e6;--v1:#ffd576;--v2:#cfe6f5;--v3:#e6e3a0;--v4:#ffd0a0}[data-nen="11"]{--nen:#f3f5f6;--v1:#fff0c2;--v2:#d5e2ee;--v3:#d2e6c4;--v4:#e6e3f3}[data-nen="12"]{--nen:#edf3fc;--v1:#ffd0c8;--v2:#bdd7fb;--v3:#bfe5d6;--v4:#d3dcff}
-@media (prefers-color-scheme:dark){[data-nen="1"]{--nen:#120a10;--v1:#572236;--v2:#40222c;--v3:#1f3928;--v4:#46203c}[data-nen="2"]{--nen:#140c07;--v1:#522a0b;--v2:#41300b;--v3:#4d1b12;--v4:#55200f}[data-nen="3"]{--nen:#0e0b15;--v1:#3f2560;--v2:#24305f;--v3:#1c3926;--v4:#4a2350}[data-nen="4"]{--nen:#09110d;--v1:#243914;--v2:#113845;--v3:#123b24;--v4:#343413}[data-nen="5"]{--nen:#0a0f16;--v1:#5a2014;--v2:#113554;--v3:#193a20;--v4:#492e10}[data-nen="6"]{--nen:#110b10;--v1:#5a2039;--v2:#133935;--v3:#0f3b2e;--v4:#492d18}[data-nen="7"]{--nen:#070f16;--v1:#3e310f;--v2:#0c3751;--v3:#3c3210;--v4:#0d393e}[data-nen="8"]{--nen:#090e14;--v1:#21354b;--v2:#143745;--v3:#143a30;--v4:#2a2f50}[data-nen="9"]{--nen:#0b0a16;--v1:#403111;--v2:#2b2766;--v3:#4b2618;--v4:#3c2560}[data-nen="10"]{--nen:#120e07;--v1:#42300a;--v2:#1b3647;--v3:#36350e;--v4:#4c2c0d}[data-nen="11"]{--nen:#0c0e11;--v1:#393317;--v2:#21323f;--v3:#25381e;--v4:#2c2b44}[data-nen="12"]{--nen:#080c15;--v1:#4a221d;--v2:#163361;--v3:#113b2c;--v4:#262f63}}
+[data-nen="1"]{--nen:#fdf0f2;--v1:#ffc6d3;--v2:#ffe0d2;--v3:#d9efd4;--v4:#f6d3ea;--hop:#ffe2e9}[data-nen="2"]{--nen:#fff4e2;--v1:#ffcc8f;--v2:#ffe08a;--v3:#ffd3c0;--v4:#ffcab7;--hop:#ffe9b5}[data-nen="3"]{--nen:#f4effb;--v1:#e3cdf7;--v2:#cfd9ff;--v3:#d6eccf;--v4:#f3d3f1;--hop:#f1e5fb}[data-nen="4"]{--nen:#eef8ee;--v1:#d9f2b8;--v2:#c5ebf7;--v3:#c0ebc6;--v4:#f7f3c4;--hop:#ddf2d3}[data-nen="5"]{--nen:#eef6fd;--v1:#fccabc;--v2:#b0ddff;--v3:#c4ecbf;--v4:#ffd6a8;--hop:#ffe4dd}[data-nen="6"]{--nen:#fbf1f2;--v1:#ffc6da;--v2:#c2ebe4;--v3:#abe0cd;--v4:#ffdcc0;--hop:#ffe3ee}[data-nen="7"]{--nen:#eaf6fd;--v1:#ffe19a;--v2:#a4ddfb;--v3:#ffe9b8;--v4:#b0ecee;--hop:#d2effc}[data-nen="8"]{--nen:#ebf2f7;--v1:#c3d8ee;--v2:#b7dbe7;--v3:#b8e2d0;--v4:#d2d6ef;--hop:#deebf6}[data-nen="9"]{--nen:#f3effa;--v1:#ffd98a;--v2:#d6d0f8;--v3:#ffc9b5;--v4:#ddcef8;--hop:#ece7fc}[data-nen="10"]{--nen:#fdf6e6;--v1:#ffd576;--v2:#cfe6f5;--v3:#e6e3a0;--v4:#ffd0a0;--hop:#ffe6c3}[data-nen="11"]{--nen:#f3f5f6;--v1:#fff0c2;--v2:#d5e2ee;--v3:#d2e6c4;--v4:#e6e3f3;--hop:#f8f1d7}[data-nen="12"]{--nen:#edf3fc;--v1:#ffd0c8;--v2:#bdd7fb;--v3:#bfe5d6;--v4:#d3dcff;--hop:#ddebfd}
+@media (prefers-color-scheme:dark){[data-nen="1"]{--nen:#120a10;--v1:#572236;--v2:#40222c;--v3:#1f3928;--v4:#46203c;--hop:#2d1219;--dac:#4c2c34;--khe:#2d1219;--kinh:rgba(50,24,30,.92)}[data-nen="2"]{--nen:#140c07;--v1:#522a0b;--v2:#41300b;--v3:#4d1b12;--v4:#55200f;--hop:#2d2512;--dac:#49402a;--khe:#2d2512;--kinh:rgba(50,42,24,.92)}[data-nen="3"]{--nen:#0e0b15;--v1:#3f2560;--v2:#24305f;--v3:#1c3926;--v4:#4a2350;--hop:#21122d;--dac:#3d2c4c;--khe:#21122d;--kinh:rgba(38,24,50,.92)}[data-nen="4"]{--nen:#09110d;--v1:#243914;--v2:#113845;--v3:#123b24;--v4:#343413;--hop:#1b2d12;--dac:#324729;--khe:#1b2d12;--kinh:rgba(32,50,24,.92)}[data-nen="5"]{--nen:#0a0f16;--v1:#5a2014;--v2:#113554;--v3:#193a20;--v4:#492e10;--hop:#2d1812;--dac:#4c332c;--khe:#2d1812;--kinh:rgba(50,29,24,.92)}[data-nen="6"]{--nen:#110b10;--v1:#5a2039;--v2:#133935;--v3:#0f3b2e;--v4:#492d18;--hop:#2d121d;--dac:#4c2c38;--khe:#2d121d;--kinh:rgba(50,24,34,.92)}[data-nen="7"]{--nen:#070f16;--v1:#3e310f;--v2:#0c3751;--v3:#3c3210;--v4:#0d393e;--hop:#12252d;--dac:#2c424c;--khe:#12252d;--kinh:rgba(24,42,50,.92)}[data-nen="8"]{--nen:#090e14;--v1:#21354b;--v2:#143745;--v3:#143a30;--v4:#2a2f50;--hop:#12212d;--dac:#2c3e4c;--khe:#12212d;--kinh:rgba(24,39,50,.92)}[data-nen="9"]{--nen:#0b0a16;--v1:#403111;--v2:#2b2766;--v3:#4b2618;--v4:#3c2560;--hop:#18122d;--dac:#332c4c;--khe:#18122d;--kinh:rgba(29,24,50,.92)}[data-nen="10"]{--nen:#120e07;--v1:#42300a;--v2:#1b3647;--v3:#36350e;--v4:#4c2c0d;--hop:#2d2212;--dac:#4c3e2c;--khe:#2d2212;--kinh:rgba(50,39,24,.92)}[data-nen="11"]{--nen:#0c0e11;--v1:#393317;--v2:#21323f;--v3:#25381e;--v4:#2c2b44;--hop:#2d2812;--dac:#474129;--khe:#2d2812;--kinh:rgba(50,45,24,.92)}[data-nen="12"]{--nen:#080c15;--v1:#4a221d;--v2:#163361;--v3:#113b2c;--v4:#262f63;--hop:#121e2d;--dac:#2c3a4c;--khe:#121e2d;--kinh:rgba(24,35,50,.92)}}
 .nencu,.hatnen{position:fixed;inset:0;z-index:-1;pointer-events:none}.nencu{background:var(--nenmau),var(--nen)}.hatnen{opacity:.7}.hatnen svg{width:100%;height:100%;display:block}
 body[data-tab=tong] .tong:has(>.cumhoa){position:relative;isolation:isolate}.cumhoa{position:absolute;z-index:-1;right:0;top:44px;width:122px;height:86px;pointer-events:none}.cumhoa svg{width:100%;height:100%;display:block}
 @media (prefers-color-scheme:dark){.hatnen{opacity:.2}.cumhoa{filter:brightness(.85)}}
@@ -273,8 +273,8 @@ nav [aria-current=page]{color:var(--nhan);background:var(--nhat);font-weight:600
 .dem{position:absolute;top:4px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d63327;color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center}.dem:empty{display:none}
 #them{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--nen2);color:#fff;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,30,110,.28),0 10px 24px rgba(15,98,240,.36)}
 #them[hidden]{display:none}#them svg{width:25px;height:25px;stroke-width:2.3}
-#tac{--kinh:#ecf1f9;position:fixed;left:10px;right:10px;max-width:500px;margin:auto;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;border-radius:26px;padding:12px}
-#tren{position:fixed;top:0;left:0;right:0;z-index:5;background:#ecf1f9;box-shadow:0 6px 20px rgba(38,58,98,.16);padding:calc(9px + env(safe-area-inset-top)) 14px 9px}#tren .hang{max-width:492px;min-height:40px;margin:auto;padding-left:6px}
+#tac{--kinh:var(--hop);position:fixed;left:10px;right:10px;max-width:500px;margin:auto;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;border-radius:26px;padding:12px}
+#tren{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--hop);box-shadow:0 6px 20px rgba(38,58,98,.16);padding:calc(9px + env(safe-area-inset-top)) 14px 9px}#tren .hang{max-width:492px;min-height:40px;margin:auto;padding-left:6px}
 #tac .nhat{background:color-mix(in srgb,var(--loi) 11%,transparent);color:var(--loi)}
 #tac .nut{margin:0;flex:1;padding-inline:4px;white-space:nowrap}
 
@@ -293,13 +293,13 @@ nav [aria-current=page]{color:var(--nhan);background:var(--nhat);font-weight:600
 @keyframes chay{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 
 /* hộp nổi */
-dialog{width:calc(100% - 16px);max-width:504px;margin:auto auto calc(8px + env(safe-area-inset-bottom));border:0;border-radius:28px;color:var(--chu);padding:16px 14px 13px;max-height:calc(100vh - 40px);max-height:calc(100svh - 40px);overflow:visible;--kinh:#ecf1f9;will-change:transform,opacity}
+dialog{width:calc(100% - 16px);max-width:504px;margin:auto auto calc(8px + env(safe-area-inset-bottom));border:0;border-radius:28px;color:var(--chu);padding:16px 14px 13px;max-height:calc(100vh - 40px);max-height:calc(100svh - 40px);overflow:visible;--kinh:var(--hop);will-change:transform,opacity}
 dialog[open]{display:flex;flex-direction:column}
 /* Chỉ phần giữa cuộn; tiêu đề và nút Lưu đứng yên. Nền đặc, không bo góc để máy cuộn mà không phải vẽ lại. */
 .cuon{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;background:var(--kinh);margin:0 -8px;padding:8px 8px 6px;scrollbar-width:thin}
 .cuon>label:first-child{margin-top:0}
 @media (pointer:coarse){html:has(.mohop){overflow:hidden}.cuon button{transition:none!important}.cuon button:active{scale:none!important}}
-@media (prefers-color-scheme:dark){.cam,.dong small.cam{color:#fbbf6b}dialog,#tac{--kinh:#181e2a}#tren{background:#181e2a}}
+@media (prefers-color-scheme:dark){.cam,.dong small.cam{color:#fbbf6b}dialog,#tac{--kinh:var(--hop)}#tren{background:var(--hop)}}
 dialog::backdrop{animation:mo .22s ease-out;transition:opacity .15s}
 @keyframes mo{from{opacity:0}}
 body:not(.mohop) dialog::backdrop{opacity:0}
@@ -4459,19 +4459,20 @@ return {
 }})();
 var nenThang = (function () { try { return localStorage.getItem('nen') !== '0'; } catch (e) { return true; } })(); // lưu riêng trên từng điện thoại
 function doiNen(bat) { nenThang = bat; try { localStorage.setItem('nen', bat ? '1' : '0'); } catch (e) {} keSan = {}; datNen(); chuanBiKe(); }
-/** Tháng quyết định màu nền: tháng đang xem. Xem cả năm, hoặc tắt trong Cài đặt, thì 0 là nền mặc định. */
+var chuDe = 0, chuDeTab = '', chuDeRieng = 0;
+/** Tháng quyết định màu của cả app; 0 là màu mặc định khi tắt trong Cài đặt.
+ * Theo tháng đang xem ở Tổng quan. Mở trang khác thì giữ nguyên màu đó, chỉ đổi khi chuyển sang tháng khác ngay trong trang. Xem quý, xem năm cũng giữ màu của tháng vừa xem. */
 function thangNen() {
   if (!nenThang || !S) return 0;
-  if (tab === 'tk') return tkMoc ? tkMoc.getMonth() + 1 : 0; if (tab === 'tkn') return 0;
-  if (tab === 'lich') return +(lichM || thangNay()).slice(5);
-  if (tab === 'nh') return nhXem && nhXem.m ? +nhXem.m.slice(5) : 0;
-  if (tab === 'ts') return kyTs === 'thang' ? mocTs.getMonth() + 1 : 0;
-  return ky === 'nam' ? 0 : moc.getMonth() + 1;
+  var r = tab === 'tk' ? (tkMoc ? tkMoc.getMonth() + 1 : 0) : tab === 'lich' ? +(lichM || thangNay()).slice(5) : tab === 'nh' ? (nhXem && nhXem.m ? +nhXem.m.slice(5) : 0) : tab === 'ts' ? (kyTs === 'thang' ? mocTs.getMonth() + 1 : 0) : tab === 'tong' || tab === 'ct' ? (ky === 'nam' ? 0 : moc.getMonth() + 1) : 0;
+  if (r && (tab === 'tong' || tab === 'ct' || tab === 'tk' || chuDeTab === tab && chuDeRieng && r !== chuDeRieng)) chuDe = r;
+  chuDeTab = tab; chuDeRieng = r;
+  return chuDe = chuDe || new Date().getMonth() + 1;
 }
 var nenCu = null, nenHat = null, MAUTT = null;
 /** Đổi màu nền và cánh hoa. Nền cũ mờ dần đi để không bị giật. */
 function datNen() {
-  var m = thangNen(), hat = tab === 'tong' ? m : 0, goc = document.documentElement; if (m === nenCu && hat === nenHat) return;
+  var m = thangNen(), hat = tab === 'tong' && ky !== 'nam' ? m : 0, goc = document.documentElement; if (m === nenCu && hat === nenHat) return;
   var lan0 = nenCu === null, lop = document.querySelector('.hatnen');
   if (!lan0 && !giam()) {
     var c = h('div', { class: 'nencu', 'aria-hidden': 'true', 'data-nen': nenCu || 'goc' }); document.querySelectorAll('.nencu').forEach(function (e) { e.remove(); });
@@ -4488,7 +4489,7 @@ function tron2(a, b) { return '#' + [1, 3, 5].map(function (i) { return hai(Math
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function () { nenCu = nenHat = null; datNen(); });
 /** Đặt cụm hoa vào khoảng trống bên phải số tiền lớn. Hết chỗ thì thu nhỏ, chật quá thì thôi. */
 function datHoa(goc) {
-  var t = goc.querySelector('.tong'), m = t && tab === 'tong' && thangNen(); if (!m || t.querySelector('.cumhoa')) return;
+  var t = goc.querySelector('.tong'), m = t && nenThang && tab === 'tong' && ky !== 'nam' ? moc.getMonth() + 1 : 0; if (!m || t.querySelector('.cumhoa')) return;
   var q = t.getBoundingClientRect(), lon = t.querySelector('.lon'), phu = lon.nextElementSibling, tren = lon.getBoundingClientRect().top - q.top - 2, r = document.createRange();
   function phai(e) { r.selectNodeContents(e); var x = 0; [].forEach.call(r.getClientRects(), function (k) { x = Math.max(x, k.right - q.left); }); return x; }
   if (!phu) return; var sau = phu.nextElementSibling, day = (sau ? sau.getBoundingClientRect().top - q.top : q.height), a = phai(lon) + 8, b = Math.max(a, phai(phu) + 8), dinhPhu = phu.getBoundingClientRect().top - q.top;
