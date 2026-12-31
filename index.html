@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="0b85e2724295">
+<meta name="ban" content="72ca33409083">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -3762,15 +3762,22 @@ function tsTien(a) {
 /** Tách Tài khoản chung thành của chồng và của vợ, làm một lần. */
 function hopTach(a) {
   if (canHt()) return; var c = oTien(0), v = oTien(0), lot = h('div', { class: 'the lot', style: 'margin-top:12px' }), app = giaGoc(a), nut = h('button', { class: 'nut luudinh', txt: 'Tách', on: luu }); c.id = 'tkc'; v.id = 'tkv';
-  function xem() { var n = c.tien() + v.tien(), k = n - app; nut.disabled = !n; lot.replaceChildren.apply(lot, [['Tổng bạn nhập', vnd(n)], ['App đang tính', app < 0 ? 'Âm ' + vnd(-app) : vnd(app)], ['Chênh lệch', !n ? 'Chưa nhập' : k ? (k > 0 ? '+' : '−') + vnd(Math.abs(k)) : 'Khớp']].map(function (x) { return h('div', { class: 'dongso' }, [h('span', { txt: x[0] }), h('b', { class: 'so', txt: x[1] })]); })); }
+  function xem() { var n = c.tien() + v.tien(), k = n - app; nut.disabled = !n; lot.replaceChildren.apply(lot, [['Tổng bạn nhập', vnd(n)], ['App đang tính', app < 0 ? 'Âm ' + vnd(-app) : vnd(app)], ['Chênh lệch', !n ? 'Chưa nhập' : k ? (k > 0 ? '+' : '−') + vnd(Math.abs(k)) : 'Khớp']].map(function (x) { return h('div', { class: 'dongso' }, [h('span', { txt: x[0] }), h('b', { class: 'so' + (x[0] === 'Chênh lệch' && n && k ? ' hon' : ''), txt: x[1] })]); })); }
   function luu() {
     var loi = c.loi() || v.loi(), luc = bayGio(); if (loi) { bao(loi); return; } if (!(c.tien() + v.tien())) return;
     function goc(n, w) { return n - tienGiua({ l: 'tk', w: w, t0: '' }, luc, '9'); }
     var o = { o: 'tach', id: a.id, l: luc, c: c.tien(), v: v.tien(), vc: goc(c.tien(), 'chong'), vv: goc(v.tien(), 'vo'), k: c.tien() + v.tien() - app };
     if (ghi([o])) { dongHop(); bao('Đã tách. Từ giờ mỗi người một số dư.'); }
   }
-  [c, v].forEach(function (e) { e.addEventListener('input', xem); });
-  hien('Tách tài khoản', [h('label', { for: 'tkc', txt: 'Tài khoản chồng đang có (đồng)' }), c.khoi, h('label', { for: 'tkv', txt: 'Tài khoản vợ đang có (đồng)' }), v.khoi, lot, h('p', { class: 'nho', style: 'margin:8px 6px 0', txt: 'Từ lúc này mỗi người một số dư. Các khoản cũ và các tháng đã chốt giữ nguyên.' }), nut]);
+  // nhập một bên thì bên kia tự lấy tổng trừ đi; đã tự sửa bên nào thì app không ghi đè bên đó
+  var tu = null, nc = h('p', { class: 'nho', role: 'status', style: 'margin:6px 6px 0', hidden: 'hidden' }), nv = nc.cloneNode();
+  function dien(e, kia) {
+    if (tu === e) tu = null; if (!tu && !kia.value && app > 0) tu = kia;
+    if (tu === kia) { kia.dat(e.value ? Math.max(0, app - e.tien()) : 0); if (!e.value) tu = null; }
+    [[c, nc, 'chồng', 'vợ'], [v, nv, 'vợ', 'chồng']].forEach(function (x) { x[1].hidden = tu !== x[0]; x[1].textContent = 'Tự tính: tổng trừ tài khoản ' + x[3] + '. Khác số thật thì sửa lại.'; }); xem();
+  }
+  c.addEventListener('input', function () { dien(c, v); }); v.addEventListener('input', function () { dien(v, c); });
+  hien('Tách tài khoản', [h('label', { for: 'tkc', txt: 'Tài khoản chồng đang có (đồng)' }), c.khoi, nc, h('label', { for: 'tkv', txt: 'Tài khoản vợ đang có (đồng)' }), v.khoi, nv, lot, h('p', { class: 'nho', style: 'margin:8px 6px 0', txt: 'Từ lúc này mỗi người một số dư. Các khoản cũ và các tháng đã chốt giữ nguyên.' }), nut]);
   xem();
 }
 /** Gộp hai tài khoản lại như trước khi tách. */
