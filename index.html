@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>#banmoi{position:fixed;left:14px;right:14px;max-width:480px;margin:auto;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#12161f;color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28);font-size:14.5px}#banmoi[hidden]{display:none}#banmoi b{flex:1;font-weight:500}#banmoi button{min-height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#12161f;font-weight:600;font-size:14px}#banmoi .bo{min-width:36px;padding:0;background:none;color:#c9d0dc;font-size:20px;font-weight:400}body.khoa #banmoi{display:none}@media (prefers-color-scheme:dark){#banmoi{background:#2a3244}}</style>
-<meta name="ban" content="211ef89f6335">
+<meta name="ban" content="d23307b282d6">
 <title>Sổ thu chi</title>
 <style>
 /* Phong cách HyperOS 4 "soft light glass": nền ánh sáng dịu, kính mờ nhiều lớp, chữ MiSans. */
@@ -833,7 +833,7 @@ function gui() {
     dangGui = []; soLanHong = 0;
     var y = JSON.parse(r), loi = y.hong; if (y.gon) nhanGon(y, nen); else nhan(r); giuCho();
     if (loi.length) { bao(loi[0]); veNeuRanh(); }
-    if (hangCho.length) gui(); else { xongTT('Đã lưu'); henGuiLich(); }
+    if (hangCho.length) gui(); else { xongTT('Đã lưu'); henGuiLich(); henChepSo(); }
   }, function () {
     hangCho = dangGui.concat(hangCho); dangGui = []; soLanHong++;
     if (soLanHong < 3) setTimeout(gui, 3000);
@@ -842,6 +842,11 @@ function gui() {
 }
 /** Tóm tắt sổ để app và máy chủ so nhanh xem có giống nhau không. Phần này giống hệt trong Code.gs và Index.html. */
 function demSo(d) { return [d.tx, d.ts, d.vay, d.sd || []].map(function (y) { return y.length + ':' + y.reduce(function (s, t) { return s + (t.x ? 7 : 0) + (+t.a || 0) + (+t.v || 0); }, 0); }).join('|'); }
+/** Ngừng ghi vài giây thì nhắc máy chủ chép giấy nhớ vào Drive. Không gửi được cũng không sao: lịch đọc email 10 phút sẽ chép. */
+var henChep = 0;
+function henChepSo() { if (!(S.ht >= 5)) return; clearTimeout(henChep); henChep = setTimeout(chepSo, 3000); }
+function chepSo() { clearTimeout(henChep); henChep = 0; if (!hangCho.length && !dangGui.length) goi('apiChep', [], function () {}, function () {}); }
+document.addEventListener('visibilitychange', function () { if (document.hidden && henChep) chepSo(); });
 /** Máy chủ báo đã ghi xong và sổ trên máy đang đúng bản đó: chỉ đổi số thứ tự. Thấy khác thì lấy lại cả sổ. */
 function nhanGon(y, nen) {
   if (S.so === nen) {
